@@ -1,0 +1,22 @@
+Where the third-party files in this pack come from (retrieved 2026-11-21, unmodified)
+
+arTIfiCE v2.1 (arTIfiCE_v2.1.8xp) and v3 (arTIfiCE.8xp, INEQUVAR.8xv)
+  Author:  YvanTT        Licence: GNU GPL v3 (see arTIfiCE-GPL-3.0.txt)
+  Site:    https://yvantt.github.io/arTIfiCE
+  Source:  https://github.com/YvanTT/arTIfiCE   (corresponding source for every release)
+  Files:   https://github.com/YvanTT/arTIfiCE/releases
+
+Cesium v3.8.0 (cesium_english.zx0.8xp, cesium.zip)
+  Author:  Matt "MateoConLechuga" Waltz    Licence: BSD 3-Clause (see Cesium-BSD-3-Clause.txt)
+  Source:  https://github.com/MateoConLechuga/Cesium
+  Files:   https://github.com/MateoConLechuga/Cesium/releases
+
+CE C/C++ libraries v15.0 (clibs.8xg, clibs_separately_in_zip.zip)
+  Author:  Matt "MateoConLechuga" Waltz and contributors    Licence: BSD 2-Clause (see CE-libraries-BSD-2-Clause.txt)
+  Source:  https://github.com/CE-Programming/libraries
+  Files:   https://github.com/CE-Programming/libraries/releases
+
+AsmHook2 is installed on the calculator by the arTIfiCE v3 steps; this pack does not contain it.
+  https://github.com/RoccoLoxPrograms/AsmHook2
+
+Not included (get them from Texas Instruments): TI Connect CE and the Inequalz app.

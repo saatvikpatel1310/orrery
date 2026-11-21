@@ -1,0 +1,14 @@
+ORRERY site: third-party material
+
+Bundled unmodified in public/files/ (licence texts in public/files/licenses/):
+  arTIfiCE v2.1 and v3 files      GPL-3.0     https://yvantt.github.io/arTIfiCE  (source: github.com/yvantt/arTIfiCE)
+  Cesium launcher                 BSD-3-Clause  https://github.com/MateoConLechuga/Cesium
+  CE C/C++ libraries (clibs.8xg)  BSD-2-Clause  https://github.com/CE-Programming/libraries
+
+Linked, not bundled:
+  TI Connect CE (Texas Instruments), TILP, Inequalz, AsmHook2 (github.com/RoccoLoxPrograms/AsmHook2; no licence file published, so it is not redistributed here).
+
+Fonts: Atkinson Hyperlegible (SIL OFL 1.1, public/fonts/ATKINSON-OFL.txt).
+"Orrery 5x7" is generated from ORRERY's own glyph table.
+
+ORRERY is not affiliated with or endorsed by Texas Instruments. "TI-84 Plus CE" is a trademark of Texas Instruments.

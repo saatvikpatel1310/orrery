@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orrery.vercel.app/sitemap.xml

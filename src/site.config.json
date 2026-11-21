@@ -1,0 +1,4 @@
+{
+  "site_url": "https://orrery.vercel.app",
+  "_note": "STAND-IN. Set this to the real address of your Vercel project (or custom domain), then run: python3 tools/build.py. It feeds canonical links, social-share tags and the sitemap."
+}

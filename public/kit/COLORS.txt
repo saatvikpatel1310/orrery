@@ -1,0 +1,14 @@
+ORRERY palette (from the calculator source)
+  Night    #0A0C12
+  Panel    #161A25
+  Line     #2C3346
+  Muted    #626B86
+  Dim      #A2A9BE
+  Text     #EAEDF4
+  Core     #6FA8FF
+  ECHO     #A78BFA
+  SNAKE    #4ADE80
+  2048     #FACC15
+  BRICKS   #FB923C
+  FOUR     #38BDF8
+  XO       #F472B6

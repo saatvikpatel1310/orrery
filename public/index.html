@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORRERY: your calculator has a secret arcade</title>
+<meta name="description" content="ORRERY is a free pocket arcade for the TI-84 Plus CE: ECHO, SNAKE, 2048, BRICKS, FOUR and XO in one 30 KB program, hosted by a tiny AI called Sark. Every file and every step included.">
+<link rel="canonical" href="https://orrery.vercel.app/">
+<meta name="theme-color" content="#0a0c12">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ORRERY">
+<meta property="og:title" content="ORRERY: your calculator has a secret arcade"><meta property="og:description" content="ORRERY is a free pocket arcade for the TI-84 Plus CE: ECHO, SNAKE, 2048, BRICKS, FOUR and XO in one 30 KB program, hosted by a tiny AI called Sark. Every file and every step included.">
+<meta property="og:url" content="https://orrery.vercel.app/"><meta property="og:image" content="https://orrery.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORRERY in six colours beside a ring of orbiting game icons. Your calculator has a secret arcade.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/orrery5x7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ORRERY", "applicationCategory": "GameApplication", "operatingSystem": "TI-84 Plus CE", "description": "A free pocket arcade for the TI-84 Plus CE: six games and one tiny AI called Sark in a 30 KB program.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://orrery.vercel.app/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/" aria-label="ORRERY home"><img src="/favicon-32.png" width="32" height="32" alt=""><span class="wm" aria-label="ORRERY"><b aria-hidden="true">O</b><b aria-hidden="true">R</b><b aria-hidden="true">R</b><b aria-hidden="true">E</b><b aria-hidden="true">R</b><b aria-hidden="true">Y</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#games">Games</a><a href="/install">Install</a><a href="/downloads">Downloads</a><a class="btn btn--sm" href="/install">Get ORRERY</a></nav>
+</div></header>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+<div>
+<span class="eyebrow">For the TI-84 Plus CE</span>
+<h1><span class="wm" aria-label="ORRERY"><b aria-hidden="true">O</b><b aria-hidden="true">R</b><b aria-hidden="true">R</b><b aria-hidden="true">E</b><b aria-hidden="true">R</b><b aria-hidden="true">Y</b></span></h1>
+<p class="tag">Your calculator has a secret arcade.</p>
+<p class="lede">Six games, one tiny AI called Sark, and a 30 KB program that lives in your calculator's archive. Scores survive resets. No phone, no wifi, no app store.</p>
+<div class="row"><a class="btn" href="/install">Get ORRERY</a><a class="btn btn--ghost" href="/downloads">Download the pack</a></div>
+<div class="facts" aria-label="At a glance"><span class="chip">6 games</span><span class="chip">1 Sark</span><span class="chip">30 KB</span><span class="chip">Free</span><span class="chip">Every file and step included</span></div>
+</div>
+<div class="stage">
+<span class="bezel"><canvas id="splash" width="320" height="240" role="img" aria-label="ORRERY's start-up screen playing live: Sark ignites, three orbits draw, six planets in the game colours appear, and the name ORRERY scans in."></canvas></span>
+<div class="cap"><span>The real start-up screen, running live.</span><button class="link-btn" id="replay" type="button">Replay</button></div>
+</div>
+</div></section>
+<hr class="rule"><section id="games"><div class="wrap">
+<span class="eyebrow">The line-up</span><h2>Six games. One orbit.</h2>
+<p class="lede">ECHO is an original. The other five are classics rebuilt for the calculator's colour screen. Every screen below is a real frame from the program.</p>
+<div class="games" style="margin-top:32px"><article class="game g-echo"><img src="/img/shots/echo.png" width="320" height="240" alt="ECHO: a dark play field with a small cursor square, a gold shard and a banner reading Round 2, New Echo" decoding="async"><h3>ECHO</h3><p class="tl">Outrun your own past</p><p>Every 8-second round, your last run comes back as a ghost. Grab shards, dodge your past selves.</p></article><article class="game g-snake"><img src="/img/shots/snake.png" width="320" height="240" alt="SNAKE: a short green snake heading for a pink apple on a dark field" decoding="async"><h3>SNAKE</h3><p class="tl">Eat. Grow. Don&#x27;t bite.</p><p>The classic, faster as you grow. Gold bonus apples are worth 5. Plus a daily challenge.</p></article><article class="game g-2048"><img src="/img/shots/2048.png" width="320" height="240" alt="2048: a four by four board with tiles 2, 4, 8, 32, 64 and 128 in violet and gold" decoding="async"><h3>2048</h3><p class="tl">Slide. Merge. Repeat.</p><p>DEL undoes a move. Quit any time and your board is kept right where you left it.</p></article><article class="game g-bricks"><img src="/img/shots/bricks.png" width="320" height="240" alt="BRICKS: six rows of coloured bricks above a small orange paddle" decoding="async"><h3>BRICKS</h3><p class="tl">Break every last one</p><p>Breakout with endless levels and patterns.</p></article><article class="game g-four"><img src="/img/shots/four.png" width="320" height="240" alt="FOUR: a Connect Four board with pink and yellow discs and a yellow disc about to drop" decoding="async"><h3>FOUR</h3><p class="tl">Connect Four vs Sark</p><p>Take on Sark at CHILL, SHARP or RUTHLESS, or pass the calculator to a friend.</p></article><article class="game g-xo"><img src="/img/shots/xo.png" width="320" height="240" alt="XO: a tic-tac-toe board with a blue O, a pink X and the cursor on a ghost X" decoding="async"><h3>XO</h3><p class="tl">Tic-tac-toe vs Sark</p><p>CHILL or PERFECT, where Sark cannot lose. Or two players.</p></article></div></div></section><hr class="rule"><section id="sark"><div class="wrap">
+<div class="split">
+<div><span class="eyebrow">Your host</span><h2>The only bot in the building.</h2>
+<p class="lede">Sark sits at the centre of the hub. The six games orbit him. He greets you, remembers what you played, and comments on how it went.</p>
+<div class="quotes"><p class="quote mb0"><b>SARK</b>HI. I&#x27;M SARK. I RUN THIS PLACE.</p><p class="quote mb0"><b>SARK</b>ONE MORE? I KNOW YOU WANT TO.</p><p class="quote mb0"><b>SARK</b>I&#x27;VE SEEN BETTER FROM A TI-83.</p><p class="quote mb0"><b>SARK</b>EVEN THE ROUNDING ERRORS WON.</p><p class="quote mb0"><b>SARK</b>BOLD STRATEGY. ZERO RESULTS.</p></div></div>
+<figure class="fig"><span class="bezel"><img src="/img/shots/hub.png" width="320" height="240" alt="The ORRERY hub: Sark at the centre, six game tiles on an orbit around him, and the line: Hi. I&#x27;m Sark. I run this place." decoding="async" class=big></span><figcaption><span class="chip chip--real">Real screen</span><span>Sark at the centre, the six games on his orbit</span></figcaption></figure>
+</div></div></section><hr class="rule"><section id="features"><div class="wrap"><span class="eyebrow">Details</span><h2>Small things, done properly.</h2><ul class="features" style="margin-top:32px"><li style="--c:var(--core)"><h3>Sark hosts</h3><p>The only bot. He sits in the middle of the hub and has opinions about your score.</p></li><li style="--c:var(--green)"><h3>Scores that stick</h3><p>Best scores, plays and stats are saved in the archive, so a RAM reset does not wipe them.</p></li><li style="--c:var(--yellow)"><h3>Daily Snake</h3><p>Everyone gets the same start each day. Play as often as you like; your best today counts.</p></li><li style="--c:var(--orange)"><h3>2048 remembers</h3><p>Quit mid-game and the board is waiting for you next time.</p></li><li style="--c:var(--sky)"><h3>Controls on screen</h3><p>Every game shows its keys in a bar along the bottom. CLEAR always gets you back.</p></li><li style="--c:var(--pink)"><h3>How-to cards</h3><p>The first time you open a game, a short card explains it. Reopen any time from the menu.</p></li><li style="--c:var(--violet)"><h3>Hide key</h3><p>Press Y= and the screen becomes a plain graph. Any key brings the game back.</p></li><li style="--c:var(--green)"><h3>Kind to the battery</h3><p>After a minute with no key presses, ORRERY dims the backlight and slows the processor.</p></li><li style="--c:var(--yellow)"><h3>High contrast</h3><p>A bright-room mode with pure black and brighter greys, saved between sessions.</p></li></ul></div></section><hr class="rule"><section id="how"><div class="wrap">
+<span class="eyebrow">Getting it on your calculator</span><h2>Three steps. Everything is here.</h2>
+<p class="lede">If your calculator is on OS 5.5 or newer, TI has blocked programs like ORRERY. The community project arTIfiCE switches them back on. It only restores that one ability, and you can remove it again. The guide walks you through every key press.</p>
+<ol class="orbit" style="margin-top:32px">
+<li><h3>Check your OS</h3><p>Press <kbd class="key">2nd</kbd> <kbd class="key">+</kbd> then <kbd class="key">1</kbd>. Read the first three numbers of the version.</p></li>
+<li><h3>Grab the pack</h3><p>One ZIP with ORRERY, the libraries it needs, the jailbreak and a launcher. <a href="/downloads">See what is inside</a>.</p></li>
+<li><h3>Follow your path</h3><p>Pick the path that matches your OS and follow it step by step, with a picture of what to expect at each one.</p><p><a class="btn btn--sm" href="/install">Open the install guide</a></p></li>
+</ol></div></section><hr class="rule"><section id="faq"><div class="wrap"><span class="eyebrow">Before you start</span><h2>Quick answers</h2><div class="faq" style="margin-top:24px"><details><summary>Is this safe for my calculator?</summary><div class="body"><p>ORRERY and the tools around it only add programs and apps, and all of it can be deleted again (see Uninstall in the guide). arTIfiCE's author says it probably does not affect your warranty but promises nothing either way. Use it at your own risk. We are not affiliated with Texas Instruments.</p></div></details><details><summary>Which calculators work?</summary><div class="body"><p>ORRERY is built for the TI-84 Plus CE family. It was developed and tested on a TI-84 Plus CE Python running OS 5.8.2. arTIfiCE also lists the TI-83 Premium CE and the CE-T, but we have not tested ORRERY on those.</p></div></details><details><summary>Does it work on OS 5.8.5?</summary><div class="body"><p>arTIfiCE v3 supports 5.8.5 and the guide includes that path (Path B). ORRERY was tested on 5.8.2, so Path B follows arTIfiCE's official steps and has not yet been run end to end with ORRERY.</p></div></details><details><summary>Will my scores survive a reset?</summary><div class="body"><p>Yes. Scores live in an archived variable, so a RAM reset leaves them alone. Resetting everything, archive included, erases them along with the game.</p></div></details><details><summary>Can I use it in an exam?</summary><div class="body"><p>No. ORRERY is for free time. Exam mode (Press-to-Test) removes the jailbreak files anyway, and games in an exam will almost certainly break your exam rules.</p></div></details><details><summary>What does it cost?</summary><div class="body"><p>Nothing. The bundled tools keep their own open licences; see the <a href="/downloads#credits">credits</a>.</p></div></details></div></div></section><section class="cta-band"><div class="wrap"><h2>Ready to launch?</h2><p class="lede">The guide takes you from "I have a calculator" to the ORRERY hub, one step at a time.</p><div class="row"><a class="btn" href="/install">Get ORRERY</a><a class="btn btn--ghost" href="/brand">Press kit</a></div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="cols">
+<div><p class="foot-h"><span class="wm" aria-label="ORRERY"><b aria-hidden="true">O</b><b aria-hidden="true">R</b><b aria-hidden="true">R</b><b aria-hidden="true">E</b><b aria-hidden="true">R</b><b aria-hidden="true">Y</b></span></p><p>Your calculator has a secret arcade. A student project for the TI-84 Plus CE, run by a tiny AI called Sark.</p>
+<p>Not affiliated with or endorsed by Texas Instruments. TI-84 Plus CE is a trademark of Texas Instruments.</p></div>
+<div><p class="foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/#games">The six games</a></li><li><a href="/install">Install guide</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/brand">Brand kit</a></li></ul></div>
+<div><p class="foot-h">Built on</p><ul>
+<li><a href="https://yvantt.github.io/arTIfiCE">arTIfiCE</a> by YvanTT (GPL-3.0)</li>
+<li><a href="https://github.com/MateoConLechuga/Cesium">Cesium</a> by Matt Waltz (BSD-3)</li>
+<li><a href="https://github.com/CE-Programming/libraries">CE C libraries</a> (BSD-2)</li>
+<li><a href="https://github.com/RoccoLoxPrograms/AsmHook2">AsmHook2</a> by RoccoLoxPrograms</li>
+<li>Type: Atkinson Hyperlegible (OFL)</li></ul>
+<p class="small"><a href="/downloads#credits">Full credits and licences</a></p></div>
+</div>
+<p class="small" style="margin-top:32px">&copy; 2026 ORRERY. Use at your own risk, and never in exams.</p>
+</div></footer>
+<script src="/js/hero.js" defer></script><script src="/js/site.js" defer></script>
+</body>
+</html>

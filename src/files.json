@@ -1,0 +1,108 @@
+{
+ "retrieved": "2026-11-21",
+ "orrery": {
+  "file": "ORRERY.8xp",
+  "title": "ORRERY v1.0",
+  "what": "The game hub. Six games, one Sark. On the calculator it is the program ORRERY.",
+  "size": 30322,
+  "sha256": "7f1edd49176c2c9c5d0e58df5f5f57850850e1a9910610afed86a8ccbead43f1",
+  "on_calc": "ORRERY",
+  "group": "orrery"
+ },
+ "libs": [
+  {
+   "file": "clibs.8xg",
+   "title": "CE libraries v15.0",
+   "what": "graphx, keypadc, fileioc and friends. ORRERY needs them. One group file.",
+   "size": 37540,
+   "sha256": "450bdefb41fe263f8d2d161b7cf431bbf99711f2ef78f02f796d530ed12dfbf0",
+   "on_calc": "(libraries)",
+   "group": "libs",
+   "upstream": "https://github.com/CE-Programming/libraries/releases/tag/v15.0",
+   "licence": "BSD-2-Clause",
+   "author": "Matt Waltz and contributors"
+  },
+  {
+   "file": "clibs_separately_in_zip.zip",
+   "title": "CE libraries, separate files",
+   "what": "The same libraries as ten separate files. Use this if your computer cannot send the group file (some Chromebooks).",
+   "size": 27750,
+   "sha256": "19a371f19274421ac576a890b424350c5d82065f030992705cd196784cb8fdfa",
+   "group": "libs",
+   "upstream": "https://github.com/CE-Programming/libraries/releases/tag/v15.0",
+   "licence": "BSD-2-Clause",
+   "author": "Matt Waltz and contributors"
+  }
+ ],
+ "jailbreak": [
+  {
+   "file": "arTIfiCE_v2.1.8xp",
+   "title": "arTIfiCE v2.1",
+   "what": "For OS 5.5 to 5.8.4. Shows up on the calculator as program A.",
+   "size": 978,
+   "sha256": "46e2cd27a93bad402de8811d01d77f52b0419fb09a9162957703ffe0ef756caa",
+   "on_calc": "A",
+   "group": "jb-a",
+   "upstream": "https://github.com/YvanTT/arTIfiCE/releases/tag/v2.1",
+   "licence": "GPL-3.0",
+   "author": "YvanTT"
+  },
+  {
+   "file": "arTIfiCE.8xp",
+   "title": "arTIfiCE v3, installer",
+   "what": "For OS 5.8.5 only. Shows up on the calculator as PPPP. You never run it yourself.",
+   "size": 32844,
+   "sha256": "98cbadab42f34d63542d3648f97ff4ad20527ff39c35df12bbc00842454d262b",
+   "on_calc": "PPPP",
+   "group": "jb-b",
+   "upstream": "https://github.com/YvanTT/arTIfiCE/releases/tag/v3",
+   "licence": "GPL-3.0",
+   "author": "YvanTT"
+  },
+  {
+   "file": "INEQUVAR.8xv",
+   "title": "arTIfiCE v3, trigger",
+   "what": "For OS 5.8.5 only. Sent second, while the Inequalz app is open.",
+   "size": 359,
+   "sha256": "cc47cdda6fef69590a5377c095443e1cda911454ef68c173f0de5d17be2a0000",
+   "on_calc": "INEQUVAR",
+   "group": "jb-b",
+   "upstream": "https://github.com/YvanTT/arTIfiCE/releases/tag/v3",
+   "licence": "GPL-3.0",
+   "author": "YvanTT"
+  }
+ ],
+ "shell": [
+  {
+   "file": "cesium_english.zx0.8xp",
+   "title": "Cesium v3.8.0 installer (English)",
+   "what": "A launcher that lists your programs. Run it once and it installs the Cesium app. On the calculator it is called CESIUM.",
+   "size": 13644,
+   "sha256": "88f4337b548c055667fcf3fbb815eefdb17e0dbb8d97b08c2c7e12f755e34d8d",
+   "on_calc": "CESIUM",
+   "group": "shell",
+   "upstream": "https://github.com/MateoConLechuga/Cesium/releases/tag/v3.8.0",
+   "licence": "BSD-3-Clause",
+   "author": "Matt Waltz"
+  },
+  {
+   "file": "cesium.zip",
+   "title": "Cesium v3.8.0, all languages",
+   "what": "English, French, Dutch, Italian and Turkish installers, plus Cesium's own readme.",
+   "size": 71664,
+   "sha256": "1c531e923f75a8c97bdffe3359eb34d4a2f1d92a678d128c359e299596fcbf7b",
+   "group": "shell",
+   "upstream": "https://github.com/MateoConLechuga/Cesium/releases/tag/v3.8.0",
+   "licence": "BSD-3-Clause",
+   "author": "Matt Waltz"
+  }
+ ],
+ "pack": {
+  "file": "ORRERY-install-pack.zip",
+  "title": "Everything in one ZIP",
+  "what": "All of the files above, sorted into folders, with licences and a short README.",
+  "size": 117637,
+  "sha256": "449ecdc015bb282da1f22dcb1375bb6c69ab357ebc32afe2c40ac2dad9517647",
+  "group": "pack"
+ }
+}
