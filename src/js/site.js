@@ -65,6 +65,50 @@
     }
   }
 
+  /* feature tour: on wide screens, WAI-ARIA tabs (arrow keys / Home / End, one panel at a time).
+     On phones, and without JS, the five features simply stack, which reads better than a wall of tab buttons. */
+  var tour = document.getElementById("tour");
+  if (tour) {
+    var list = tour.querySelector(".spot-tabs"), tabs = Array.prototype.slice.call(tour.querySelectorAll(".spot-tab")), current = 0;
+    var panelOf = function (tab) { return document.getElementById(tab.getAttribute("data-for")); };
+    var pick = function (i, focus) {
+      current = i;
+      tabs.forEach(function (tab, j) {
+        var on = i === j;
+        tab.setAttribute("aria-selected", on ? "true" : "false"); tab.tabIndex = on ? 0 : -1;
+        panelOf(tab).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { pick(i, false); });
+      tab.addEventListener("keydown", function (e) {
+        var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); pick((n + tabs.length) % tabs.length, true);
+      });
+    });
+    var wide = window.matchMedia("(min-width: 720px)");
+    var mode = function () {
+      tour.classList.toggle("tabbed", wide.matches);
+      if (wide.matches) list.setAttribute("role", "tablist"); else list.removeAttribute("role");
+      tabs.forEach(function (tab) {
+        var panel = panelOf(tab);
+        if (wide.matches) {
+          tab.id = "tab-" + panel.id; tab.setAttribute("role", "tab"); tab.setAttribute("aria-controls", panel.id);
+          panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", tab.id); panel.tabIndex = 0;
+        } else {
+          ["role", "aria-labelledby", "tabindex"].forEach(function (a) { panel.removeAttribute(a); });
+          ["role", "aria-controls", "aria-selected"].forEach(function (a) { tab.removeAttribute(a); });
+          panel.hidden = false;
+        }
+      });
+      if (wide.matches) pick(current, false);
+    };
+    mode();
+    if (wide.addEventListener) wide.addEventListener("change", mode); else if (wide.addListener) wide.addListener(mode);
+  }
+
   /* install steps: tick them off as you go. A finished step folds to its title; progress is kept in this browser only */
   Array.prototype.forEach.call(document.querySelectorAll(".path[data-path]"), function (p) {
     var key = "orrery-done-" + p.getAttribute("data-path"), steps = p.querySelectorAll(".orbit > li.st"), prog = p.querySelector("[data-prog]");

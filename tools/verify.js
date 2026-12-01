@@ -198,6 +198,7 @@ const section = t => console.log("\n== " + t);
     ok(await pg.evaluate(() => document.querySelector("#path-a .orbit > li.st").classList.contains("is-done") && !document.querySelector("#path-a [data-prog]").hidden), "marking a step done folds it and shows progress");
     await pg.reload({ waitUntil: "networkidle0" });
     ok(await pg.evaluate(() => document.querySelector("#path-a .orbit > li.st").classList.contains("is-done")), "done steps survive a reload");
+    await pg.evaluate(() => document.querySelector("#path-a [data-prog] button").scrollIntoView({ block: "center" }));   // a restored scroll can leave it under the pinned header
     await pg.click("#path-a [data-prog] button");
     ok(await pg.evaluate(() => !document.querySelector("#path-a .is-done") && localStorage.getItem("orrery-done-a") === null), "Start over clears progress");
     // home: Sark's dialog box starts with a line and the button moves to the next one
@@ -207,6 +208,24 @@ const section = t => console.log("\n== " + t);
     await pg.click("#sark-lines button"); await new Promise(r => setTimeout(r, 2000));
     const line2 = await pg.evaluate(() => document.querySelector("#sark-lines .typed").textContent);
     ok(line2.length > 0 && line2 !== line1, `Poke Sark shows the next line ("${line1}" -> "${line2}")`);
+    // feature tour: tabs on wide screens (arrow keys move and wrap), every feature stacked on phones
+    ok(await pg.evaluate(() => document.querySelectorAll(".spot-panel:not([hidden])").length === 1 && document.querySelector(".spot-tabs").getAttribute("role") === "tablist"), "feature tour shows one panel as tabs on wide screens");
+    await pg.focus(".spot-tab[aria-selected=true]"); await pg.keyboard.press("ArrowLeft");
+    ok(await pg.evaluate(() => { const t = document.querySelector(".spot-tab[aria-selected=true]"); return t === document.activeElement && t === [...document.querySelectorAll(".spot-tab")].pop() && !document.getElementById(t.getAttribute("aria-controls")).hidden; }), "ArrowLeft from the first tab wraps to the last and shows its panel");
+    {
+      const ph = await b.newPage(); await ph.setViewport({ width: 390, height: 844 }); await ph.goto(BASE + "/", { waitUntil: "networkidle0" });
+      ok(await ph.evaluate(() => document.querySelectorAll(".spot-panel:not([hidden])").length === document.querySelectorAll(".spot-panel").length && getComputedStyle(document.querySelector(".spot-tabs")).display === "none"), "on phones every feature is shown, without tabs");
+      await ph.close(); await pg.bringToFront();
+    }
+    // keypad diagrams: no order badge falls outside the drawing
+    for (const u of ["/install#path-a", "/install#path-b"]) {
+      const kp = await b.newPage(); await kp.goto(BASE + u, { waitUntil: "networkidle0" });
+      const out = await kp.evaluate(() => [...document.querySelectorAll(".keypad")].flatMap(svg => { const [, , W, H] = svg.getAttribute("viewBox").split(" ").map(Number);
+        return [...svg.querySelectorAll(".badge rect")].filter(r => { const x = +r.getAttribute("x"), y = +r.getAttribute("y"), w = +r.getAttribute("width"), h = +r.getAttribute("height"); return x < 0 || y < 0 || x + w > W || y + h > H; }).map(r => r.nextSibling.textContent); }));
+      ok(out.length === 0, `${u}: keypad badges outside the drawing: ${out}`);
+      await kp.close();
+    }
+    await pg.bringToFront();
     // desktop header stays pinned while reading
     await pg.evaluate(() => window.scrollTo(0, 2500)); await new Promise(r => setTimeout(r, 150));
     ok(await pg.evaluate(() => Math.abs(document.querySelector(".site-head").getBoundingClientRect().top) < 1), "header is pinned on wide screens");

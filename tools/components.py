@@ -46,7 +46,8 @@ def keypad(seq, label=None):
     badges = []   # drawn last so no later key can cover them
 
     def badge(bx, by, n):
-        # a square pixel tag (matches the step nodes), centred on bx, by
+        # a square pixel tag (matches the step nodes), centred on bx, by and kept inside the drawing
+        bx, by = min(max(bx, 11), W - 11), min(max(by, 11), H - 11)
         badges.append(f'<g class="badge"><rect x="{bx - 10}" y="{by - 10}" width="20" height="20"/><text x="{bx}" y="{by + 6}">{n}</text></g>')
     for r, row in enumerate(ROWS):
         for c, k in enumerate(row):
@@ -67,9 +68,13 @@ def keypad(seq, label=None):
         on = k in hl
         out.append(f'<path d="{d}" fill="{"#facc15" if on else "#626b86"}"/>')
         if on:
-            bx, by = {"up": (cx + 20, py + 10), "down": (cx + 20, py + ph - 10), "left": (px + 26, cy - 14), "right": (px + pw - 26, cy - 14)}[k]
+            # badges sit in the empty middle of the pad (room for four between the side arrows), reading left to right:
+            # centred under the up/down arrow, or beside the left/right arrow on its inner side
+            m = len(hl[k])
+            first = {"up": cx - (m - 1) * 11, "down": cx - (m - 1) * 11, "left": px + 30, "right": px + pw - 30 - (m - 1) * 22}[k]
+            by = {"up": cy, "down": cy, "left": cy, "right": cy}[k]
             for j, n in enumerate(hl[k]):
-                badge(bx + j * 22, by, n)
+                badge(first + j * 22, by, n)
     out.extend(badges)
     out.append("</svg>")
     return "".join(out)

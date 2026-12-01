@@ -122,16 +122,29 @@ GAME_ALT = {
     "four": "FOUR: a Connect Four board with pink and yellow discs and a yellow disc about to drop",
     "xo": "XO: a tic-tac-toe board with a blue O, a pink X and the cursor on a ghost X",
 }
+# the feature tour: each one shown on a real frame instead of described (id, tab, headline, copy, shot, alt, colour)
+SPOTLIGHT = [
+    ("hide", "Hide key", "One key. Instant graph.",
+     "Press Y= in any game and the screen becomes a plain sine graph under the normal status bar. Press any key and the game comes back.",
+     "hide", "ORRERY's hide screen: the calculator status bar above a blue sine wave on plain axes, with Any key in the corner", "--violet"),
+    ("stats", "Scores that stick", "Every best, kept.",
+     "Best score and plays for every game, your favourite, and today's Daily Snake. They live in the archive, so a RAM reset leaves them alone.",
+     "stats", "The Stats screen: best score and plays for ECHO, SNAKE, 2048, BRICKS, FOUR and XO, then games played 25 and favourite SNAKE", "--green"),
+    ("daily", "Daily Snake", "Same start for everyone.",
+     "One shared starting position each day. Play as often as you like; your best today is the one that counts. Compare with your friends.",
+     "daily", "The Daily Snake card with today's date, the rules, and Today's best: 0", "--yellow"),
+    ("verdict", "Sark's verdict", "He saw that.",
+     "Finish a game and Sark tells you what he thought of it. Lose to him at XO and he will say so.",
+     "xo-end", "An XO board Sark has won with a line of O's, captioned Sark wins. Bold strategy. Zero results.", "--pink"),
+    ("contrast", "High contrast", "For bright rooms.",
+     "Pure black, brighter greys and a bold highlight, for sunny classrooms and old screens. Saved between sessions.",
+     "contrast", "The ORRERY hub in high contrast mode: a pure black background with the 2048 tile outlined in yellow", "--sky"),
+]
 FEATURES = [
-    ("Sark hosts", "The only bot. He sits in the middle of the hub and has opinions about your score.", "--c:var(--core)"),
-    ("Scores that stick", "Best scores, plays and stats are saved in the archive, so a RAM reset does not wipe them.", "--c:var(--green)"),
-    ("Daily Snake", "Everyone gets the same start each day. Play as often as you like; your best today counts.", "--c:var(--yellow)"),
     ("2048 remembers", "Quit mid-game and the board is waiting for you next time.", "--c:var(--orange)"),
     ("Controls on screen", "Every game shows its keys in a bar along the bottom. CLEAR always gets you back.", "--c:var(--sky)"),
     ("How-to cards", "The first time you open a game, a short card explains it. Reopen any time from the menu.", "--c:var(--pink)"),
-    ("Hide key", "Press Y= and the screen becomes a plain graph. Any key brings the game back.", "--c:var(--violet)"),
     ("Kind to the battery", "After a minute with no key presses, ORRERY dims the backlight and slows the processor.", "--c:var(--green)"),
-    ("High contrast", "A bright-room mode with pure black and brighter greys, saved between sessions.", "--c:var(--yellow)"),
 ]
 
 
@@ -174,7 +187,14 @@ def home():
 <div class="quotes" id="sark-lines">{q}</div></div>
 {shot("hub", "The ORRERY hub: Sark at the centre, six game tiles on an orbit around him, and the line: Hi. I'm Sark. I run this place.", "Sark at the centre, the six games on his orbit", big=True)}
 </div>""", cls="")
-    feat = sec("features", f"""<span class="eyebrow">Details</span><h2>Small things, done properly.</h2><ul class="features" style="margin-top:32px">{feats}</ul>""")
+    # without JS: every panel shows, stacked. With JS: site.js turns the tab buttons into a tablist and shows one panel at a time.
+    tabs = "".join(f'<button class="spot-tab" type="button" data-for="spot-{i}" style="--c:var({c})">{esc(t)}</button>' for i, t, _, _, _, _, c in SPOTLIGHT)
+    panels = "".join(f'<div class="spot-panel" id="spot-{i}" style="--c:var({c})"><div class="spot-copy"><h3>{esc(h)}</h3><p>{esc(d)}</p></div>'
+                     f'{shot(s, alt, t + ": a real frame from ORRERY")}</div>' for i, t, h, d, s, alt, c in SPOTLIGHT)
+    feat = sec("features", f"""<span class="eyebrow">Details</span><h2>Small things, done properly.</h2>
+<p class="lede">Pick one to see it on a real ORRERY screen.</p>
+<div class="spot" id="tour"><div class="spot-tabs" aria-label="ORRERY features">{tabs}</div>{panels}</div>
+<h3 class="more-h">And the rest</h3><ul class="features">{feats}</ul>""")
     how = sec("how", f"""
 <span class="eyebrow">Getting it on your calculator</span><h2>Three steps. Everything is here.</h2>
 <p class="lede">If your calculator is on OS 5.5 or newer, TI has blocked programs like ORRERY. The community project arTIfiCE switches them back on. It only restores that one ability, and you can remove it again. The guide walks you through every key press.</p>
@@ -335,7 +355,7 @@ def install():
 <li>{k("clear")} pauses in a game and goes back in menus. In the hub it quits ORRERY.</li>
 <li>{k("y=")} hides the screen behind a plain graph. Any key brings it back.</li>
 <li>The first time you open a game, a how-to card appears. Find them all again under <strong>How to play</strong> in the menu.</li></ul>
-<div class="pair">{shot("menu", "The ORRERY menu with Stats highlighted, then How to play, Daily Snake, Contrast, Reset scores and About", "The menu (MODE in the hub)")}{shot("howto", "A how-to card for 2048 explaining the controls", "A how-to card")}</div>""")
+<div class="trio">{shot("menu", "The ORRERY menu with Stats highlighted, then How to play, Daily Snake, Contrast, Reset scores and About", "The menu (MODE in the hub)")}{shot("howto", "A how-to card for 2048 explaining the controls", "A how-to card")}{shot("pause", "The Paused box over a Snake game: Resume, Restart and Quit to hub", "CLEAR in a game pauses it")}</div>""")
 
     faqs = "".join([
         faq("ERR:INVALID when I start ORRERY", f"""<div class="pair">{lcd_os([("ERR:INVALID", "hd"), ("1:QUIT", "sel")], "Illustration of the calculator error screen showing ERR:INVALID with Quit highlighted", status=False)}<div>
@@ -346,7 +366,7 @@ def install():
         faq("Calculator is busy / nothing happens when I send a file", "<p>Quit any running program, press <code>on</code>, wait for the home screen, and send again. Closing and reopening TI Connect CE also helps.</p>"),
         faq("Everything vanished after a reset", "<p>RAM resets clear RAM only. ORRERY, Cesium and your scores are in the archive and stay. What is lost is the jailbreak switch: Path A, run <strong>A</strong> again (resend the file if it is gone). Path B, open <strong>AsmHook2</strong> again.</p>"),
         faq("Daily Snake says CLOCK NOT SET", f"""<p>ORRERY uses the calculator's own clock. Quit to the home screen and press {k("mode")}, then press {k("up")} until <strong>SET CLOCK</strong> is highlighted (from the top, up wraps to the bottom) and press {k("enter")}. Fill in the date and choose Save. If you see TURN CLOCK ON instead, choose that first.</p>
-{kp_fig(["mode", "up", "up", "up", "enter"], "mode, then up a few times, then enter")}"""),
+<div class="pair">{shot("clock", "ORRERY's Clock not set card: Daily Snake needs today's date, with instructions to set the clock from the Mode screen", "The message you are seeing")}{kp_fig(["mode", "up", "up", "up", "enter"], "mode, then up a few times, then enter")}</div>"""),
         faq("I am taking an exam", "<p>Do not use ORRERY in exams. Press-to-Test mode removes the jailbreak files; after the exam you will need to send them and switch assembly on again.</p>"),
         faq("I cannot find Cesium in the Apps list", "<p>Run the Cesium installer again: <code>prgm</code> &rarr; <strong>A</strong> (arTIfiCE), pick <strong>CESIUM</strong> and run it. If CESIUM is missing from the list, resend <code>cesium_english.zx0.8xp</code>.</p>"),
     ])
@@ -458,6 +478,10 @@ def brand():
         return int(m.group(1)), int(m.group(2))
     tiles = "".join(f'<div><div class="logo-tile"><img src="/kit/{f}" alt="ORRERY {n.lower()}" width="{dims(f)[0]}" height="{dims(f)[1]}"></div>'
                     f'<p class="small" style="margin-top:8px">{n} &middot; <a href="/kit/{f}" download>SVG</a></p></div>' for f, n in logos)
+    frames = [("splash", "Splash"), ("hub", "Hub"), ("echo", "ECHO"), ("snake", "SNAKE"), ("2048", "2048"), ("bricks", "BRICKS"),
+              ("four", "FOUR"), ("xo", "XO"), ("stats", "Stats"), ("daily", "Daily Snake"), ("result-echo", "ECHO result"), ("xo-end", "Sark wins")]
+    gallery = "".join(f'<figure><a href="/img/shots/{f}.png" download="orrery-{f}.png"><img src="/img/shots/{f}.png" width="320" height="240" alt="ORRERY {esc(n)} screen" loading="lazy" decoding="async"></a>'
+                      f'<figcaption>{esc(n)} <span>PNG</span></figcaption></figure>' for f, n in frames)
     body = (sec("top", f"""<span class="eyebrow">Brand kit</span><h1>Press kit</h1>
 <p class="lede">Everything you need to write about ORRERY: logos, colours, screens, and a few lines of copy.</p>
 <div class="row"><a class="btn" href="/kit/orrery-press-kit.zip" download>Download the press kit</a><a class="btn btn--ghost" href="/og.png">Share image (1200x630)</a></div>""")
@@ -470,7 +494,7 @@ def brand():
             + sec("colour", f'<h2>Colour</h2><p>The palette comes straight from the calculator program. Each game owns one colour, and each letter of ORRERY wears one.</p><div class="swatches">{swatches}</div>')
             + sec("type", f"""<h2>Type</h2><p>Display text uses <strong>Orrery 5x7</strong>, the calculator's own pixel font, at sizes that are multiples of 8 pixels so every dot stays sharp. Body text uses <strong>Atkinson Hyperlegible</strong>, chosen because instructions have to be easy to read.</p>
 <p class="wm-xl">{WM}</p><p class="mono" style="display:inline-block">Orrery 5x7: ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p>""")
-            + sec("screens", f'<h2>Screens</h2><p>Real frames, 320 by 240. Scale by whole numbers (2x, 3x) with nearest-neighbour scaling so the pixels stay square. All of them are in the press kit.</p><div class="pair">{shot("hub", "The ORRERY hub", "Hub")}{shot("splash", "The ORRERY splash", "Splash")}</div>')
+            + sec("screens", f'<h2>Screens</h2><p>Real frames, 320 by 240. Scale by whole numbers (2x, 3x) with nearest-neighbour scaling so the pixels stay square. Click any one for the full-size PNG.</p><div class="gallery">{gallery}</div>')
             + sec("trademark", '<h2>A note on names</h2><p>TI-84 Plus CE is a trademark of Texas Instruments. ORRERY is an independent student project and is not affiliated with or endorsed by Texas Instruments.</p>'))
     return page("brand", "brand", "ORRERY press kit: logos, colours, screens and copy",
                 "Logos, colours, real screens and ready-to-use copy for writing about ORRERY, the pocket arcade for the TI-84 Plus CE.", body)
@@ -478,8 +502,10 @@ def brand():
 
 def notfound():
     body = sec("lost", f"""<div class="center" style="padding-block:48px"><span class="eyebrow">Error 404</span><h1>Lost in orbit</h1>
-<p class="lede" style="margin-inline:auto">That page is not here. Sark says: "THAT WAS NOT YOUR ORBIT."</p>
-<div class="row" style="justify-content:center"><a class="btn" href="/">Back to the hub</a><a class="btn btn--ghost" href="/install">Install guide</a></div></div>""")
+<p class="lede" style="margin-inline:auto">That page is not here. It may have moved, or the link has a typo.</p>
+<p class="quote lost-quote"><b>SARK</b>THAT WAS NOT YOUR ORBIT.</p>
+<div class="lost-shot">{shot("pause", "ORRERY's Paused box: Resume, Restart and Quit to hub", "Game paused. Pick an option below.", lazy=False)}</div>
+<div class="row" style="justify-content:center"><a class="btn" href="/">Resume: back home</a><a class="btn btn--ghost" href="/install">Install guide</a><a class="btn btn--ghost" href="/downloads">Downloads</a></div></div>""")
     return page("404", "404", "Lost in orbit: ORRERY", "This page does not exist.", body, extra_head='<meta name="robots" content="noindex">')
 
 
