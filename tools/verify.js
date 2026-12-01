@@ -11,7 +11,7 @@ const section = t => console.log("\n== " + t);
 
 (async () => {
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, "src/files.json"), "utf8"));
-  const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"], headless: "new" });
+  const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"], headless: "new" });
 
   // ---------------------------------------------------------------- structure + a11y basics, per page
   section("structure, headings, alt text, ids, meta");
@@ -82,7 +82,7 @@ const section = t => console.log("\n== " + t);
   const sums = fs.readFileSync(path.join(ROOT, "public/files/SHA256SUMS.txt"), "utf8").trim().split("\n");
   ok(sums.length === all.length, "SHA256SUMS.txt entries");
   for (const line of sums) { const [h, n] = line.split(/\s+/); ok(crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "public/files", n))).digest("hex") === h, "SHA256SUMS " + n); }
-  const zl = cp.execSync(`python3 -c "import zipfile,sys;z=zipfile.ZipFile('${path.join(ROOT, "public/files/ORRERY-install-pack.zip")}');assert z.testzip() is None;print('\\n'.join(z.namelist()))"`).toString().trim().split("\n");
+  const zl = cp.execSync(`${process.env.PYTHON || "python3"} -c "import zipfile,sys;z=zipfile.ZipFile('${path.join(ROOT, "public/files/ORRERY-install-pack.zip").split(path.sep).join("/")}');assert z.testzip() is None;print('\\n'.join(z.namelist()))"`).toString().trim().split(/\r?\n/);
   for (const need of ["ORRERY-pack/README.txt", "ORRERY-pack/1_ORRERY/ORRERY.8xp", "ORRERY-pack/1_ORRERY/clibs.8xg", "ORRERY-pack/2a_arTIfiCE_OS5.5-5.8.4/arTIfiCE_v2.1.8xp",
     "ORRERY-pack/2b_arTIfiCE_OS5.8.5/1_send_first_arTIfiCE.8xp", "ORRERY-pack/2b_arTIfiCE_OS5.8.5/2_send_second_INEQUVAR.8xv", "ORRERY-pack/3_Cesium/cesium_english.zx0.8xp",
     "ORRERY-pack/licenses/arTIfiCE-GPL-3.0.txt", "ORRERY-pack/licenses/Cesium-BSD-3-Clause.txt", "ORRERY-pack/licenses/CE-libraries-BSD-2-Clause.txt"]) ok(zl.includes(need), "pack missing " + need);
@@ -92,7 +92,8 @@ const section = t => console.log("\n== " + t);
   for (const e of all) ok(pageText.includes(e.sha256), `downloads page shows the sha256 of ${e.file}`);
   await dpg.close();
   const mark = fs.readFileSync(path.join(ROOT, "public/files/ORRERY.8xp"));
-  ok(mark.equals(fs.readFileSync(path.join(ROOT, "../out/ORRERY.8xp"))), "site ORRERY.8xp is byte-identical to the build in out/");
+  const built = path.join(ROOT, "../out/ORRERY.8xp");   // only when the game repo build sits next to this one
+  if (fs.existsSync(built)) ok(mark.equals(fs.readFileSync(built)), "site ORRERY.8xp is byte-identical to the build in out/");
 
   // ---------------------------------------------------------------- contrast of every visible text node
   section("contrast (WCAG)");
@@ -187,8 +188,30 @@ const section = t => console.log("\n== " + t);
     const a1 = await pr.evaluate(() => document.getElementById("splash").toDataURL()); await new Promise(r => setTimeout(r, 800));
     const a2 = await pr.evaluate(() => document.getElementById("splash").toDataURL());
     ok(a1 === a2, "reduced motion: splash is a still, finished frame");
+    // install: tick-off steps fold away, survive a reload, and "Start over" clears them
+    await pr.close(); await pg.bringToFront();   // clicks wait on visibility, which a background tab never reports
+    await pg.goto(BASE + "/install#path-a", { waitUntil: "networkidle0" });
+    const nSteps = await pg.evaluate(() => document.querySelectorAll("#path-a .orbit > li.st").length);
+    ok(nSteps > 0 && nSteps === await pg.evaluate(() => document.querySelectorAll("#path-a .done-row button").length), "every step has a Mark done button");
+    ok(await pg.evaluate(() => document.querySelector("#path-a [data-prog]").hidden), "progress hidden before any step is done");
+    await pg.click("#path-a .done-row button");
+    ok(await pg.evaluate(() => document.querySelector("#path-a .orbit > li.st").classList.contains("is-done") && !document.querySelector("#path-a [data-prog]").hidden), "marking a step done folds it and shows progress");
+    await pg.reload({ waitUntil: "networkidle0" });
+    ok(await pg.evaluate(() => document.querySelector("#path-a .orbit > li.st").classList.contains("is-done")), "done steps survive a reload");
+    await pg.click("#path-a [data-prog] button");
+    ok(await pg.evaluate(() => !document.querySelector("#path-a .is-done") && localStorage.getItem("orrery-done-a") === null), "Start over clears progress");
+    // home: Sark's dialog box starts with a line and the button moves to the next one
+    await pg.goto(BASE + "/", { waitUntil: "networkidle0" });
+    const line1 = await pg.evaluate(() => document.querySelector("#sark-lines .typed").textContent);
+    ok(line1.length > 0, "Sark's box is never blank");
+    await pg.click("#sark-lines button"); await new Promise(r => setTimeout(r, 2000));
+    const line2 = await pg.evaluate(() => document.querySelector("#sark-lines .typed").textContent);
+    ok(line2.length > 0 && line2 !== line1, `Poke Sark shows the next line ("${line1}" -> "${line2}")`);
+    // desktop header stays pinned while reading
+    await pg.evaluate(() => window.scrollTo(0, 2500)); await new Promise(r => setTimeout(r, 150));
+    ok(await pg.evaluate(() => Math.abs(document.querySelector(".site-head").getBoundingClientRect().top) < 1), "header is pinned on wide screens");
     ok(errs.length === 0, "no console errors: " + errs.join("; "));
-    console.log("  picker, deep links, no-JS fallback, accordions, copy and splash all behave");
+    console.log("  picker, deep links, no-JS fallback, accordions, copy, splash, step tracking, Sark and sticky header all behave");
   }
 
   // ---------------------------------------------------------------- narrow + stress

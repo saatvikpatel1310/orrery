@@ -27,6 +27,10 @@ python3 tools/build.py
 git commit -am "Set site URL" && git push
 ```
 
+## Let players reach you
+
+`feedback_url` in `src/site.config.json` is empty, so the site shows no "Report a problem" links yet. Set it to a public GitHub issues page, a Google Form or a `mailto:` link and rebuild: it appears in the footer, under Troubleshooting, and in the Path B note asking 5.8.5 users how it went.
+
 ## Rebuild
 
 Needs Python 3.9+ and `fonttools` + `brotli` (fonts) and `Pillow` (images): `pip install fonttools brotli pillow`.
@@ -45,10 +49,12 @@ Needs Python 3.9+ and `fonttools` + `brotli` (fonts) and `Pillow` (images): `pip
 python3 tools/serve.py          # http://127.0.0.1:8765, with clean URLs like Vercel
 npm i puppeteer-core            # once; uses your installed Chrome
 NODE_PATH=node_modules node tools/verify.js
-node tools/test_splash.js       # the hero canvas against real calculator frames
+node tools/test_splash.js       # the hero canvas against real calculator frames (needs the game repo next to this one)
 ```
 
-`verify.js` checks structure, every link and anchor, file sizes and SHA-256 against the manifest, text contrast, keyboard access, the path picker, copy buttons, reduced motion and narrow layouts.
+On Windows, or anywhere Chrome is not at `/usr/bin/google-chrome`, set `CHROME` to its path; set `PYTHON=py` if `python3` is not on your PATH. `tools/build.py` reads the font from the game repo when it sits next to this one, and otherwise from the copy already inside `public/js/hero.js`.
+
+`verify.js` checks structure, every link and anchor, file sizes and SHA-256 against the manifest, text contrast, keyboard access, the path picker, step tracking, Sark's dialog box, the pinned header, copy buttons, reduced motion and narrow layouts.
 
 ## Swap in real screenshots
 

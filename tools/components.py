@@ -43,6 +43,11 @@ def keypad(seq, label=None):
     hl = {}
     for i, k in enumerate(seq):
         hl.setdefault(k, []).append(i + 1)
+    badges = []   # drawn last so no later key can cover them
+
+    def badge(bx, by, n):
+        # a square pixel tag (matches the step nodes), centred on bx, by
+        badges.append(f'<g class="badge"><rect x="{bx - 10}" y="{by - 10}" width="20" height="20"/><text x="{bx}" y="{by + 6}">{n}</text></g>')
     for r, row in enumerate(ROWS):
         for c, k in enumerate(row):
             if k is None:
@@ -52,8 +57,9 @@ def keypad(seq, label=None):
             out.append(f'<g class="{"hl" if on else ""}"><rect class="k" x="{x}" y="{y}" width="{kw}" height="{kh}"/>'
                        f'<text x="{x + kw / 2}" y="{y + kh / 2 + 7}">{esc(k)}</text></g>')
             if on:
+                # top-right corner, stepping left for repeated presses of the same key
                 for j, n in enumerate(hl[KEY_ID.get(k, k)]):
-                    out.append(f'<g class="badge"><circle cx="{x + 9 + j * 22}" cy="{y - 3}" r="10"/><text x="{x + 9 + j * 22}" y="{y + 2}">{n}</text></g>')
+                    badge(x + kw - 4 - j * 22, y - 3, n)
     out.append(f'<rect class="pad" x="{px}" y="{py}" width="{pw}" height="{ph}"/>')
     tri = {"up": f"M{cx} {py + 5}l-8 11h16z", "down": f"M{cx} {py + ph - 5}l-8 -11h16z",
            "left": f"M{px + 6} {cy}l11 -8v16z", "right": f"M{px + pw - 6} {cy}l-11 -8v16z"}
@@ -61,9 +67,10 @@ def keypad(seq, label=None):
         on = k in hl
         out.append(f'<path d="{d}" fill="{"#facc15" if on else "#626b86"}"/>')
         if on:
-            bx, by = {"up": (cx + 18, py + 8), "down": (cx + 18, py + ph - 8), "left": (px + 26, cy - 14), "right": (px + pw - 26, cy - 14)}[k]
+            bx, by = {"up": (cx + 20, py + 10), "down": (cx + 20, py + ph - 10), "left": (px + 26, cy - 14), "right": (px + pw - 26, cy - 14)}[k]
             for j, n in enumerate(hl[k]):
-                out.append(f'<g class="badge"><circle cx="{bx - j * 22}" cy="{by}" r="10"/><text x="{bx - j * 22}" y="{by + 5}">{n}</text></g>')
+                badge(bx + j * 22, by, n)
+    out.extend(badges)
     out.append("</svg>")
     return "".join(out)
 
@@ -89,9 +96,10 @@ def lcd_os(lines, alt, status=True, caption=None):
     return fig
 
 
-def shot(name, alt, caption=None, big=False):
+def shot(name, alt, caption=None, big=False, lazy=True):
     cap = caption or "A real frame from ORRERY"
     return (f'<figure class="fig"><span class="bezel"><img src="/img/shots/{name}.png" width="320" height="240" alt="{esc(alt)}" decoding="async"'
+            f'{" loading=lazy" if lazy else ""}'
             f'{" class=big" if big else ""}></span>'
             f'<figcaption><span class="chip chip--real">Real screen</span><span>{esc(cap)}</span></figcaption></figure>')
 
@@ -142,7 +150,8 @@ def note(kind, label, html):
 
 
 def step(title, body, n=None):
-    return f'<li><h3>{title}</h3>{body}</li>'
+    # site.js adds a "Mark done" toggle to each step (progress is kept in the browser)
+    return f'<li class="st"><h3>{title}</h3>{body}</li>'
 
 
 def faq(q, a):

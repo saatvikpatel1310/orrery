@@ -20,7 +20,12 @@ TILP = "https://web.tilp.info"
 INEQUALZ = "https://education.ti.com/en/software/details/en/8C7FB96338F9469BB9D970AFC034EC39/inequality-graphing-app"
 ARTIFICE = "https://yvantt.github.io/arTIfiCE"
 
-NAV = [("/", "Home", "home"), ("/#games", "Games", None), ("/install", "Install", "install"), ("/downloads", "Downloads", "downloads")]
+FEEDBACK = CFG.get("feedback_url", "").strip()
+VERSION = MAN["orrery"]["title"].split()[-1]   # "v1.0"
+TODAY = datetime.date.today().isoformat()
+
+# the brand links home, so the nav carries only places you go to do something
+NAV = [("/#games", "Games", None), ("/install", "Install", "install"), ("/downloads", "Downloads", "downloads")]
 WM = '<span class="wm" aria-label="ORRERY">' + "".join(f"<b aria-hidden=\"true\">{c}</b>" for c in "ORRERY") + "</span>"
 
 
@@ -35,7 +40,7 @@ def page(path, page_id, title, desc, body, extra_head="", scripts=("/js/site.js"
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0a0c12">
+<meta name="theme-color" content="#0a0c12"><meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ORRERY">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{og_image}">
@@ -52,8 +57,9 @@ def page(path, page_id, title, desc, body, extra_head="", scripts=("/js/site.js"
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="/" aria-label="ORRERY home"><img src="/favicon-32.png" width="32" height="32" alt="">{WM}</a>
-<nav class="nav" aria-label="Main">{nav}<a class="btn btn--sm" href="/install">Get ORRERY</a></nav>
+<a class="brand" href="/" aria-label="ORRERY home"{" aria-current=\"page\"" if page_id == "home" else ""}><img src="/favicon-32.png" width="32" height="32" alt="">{WM}</a>
+<nav class="nav" aria-label="Main">{nav}</nav>
+<a class="btn btn--sm head-cta" href="/install">Get ORRERY</a>
 </div></header>
 <main id="main">
 """
@@ -63,7 +69,7 @@ def page(path, page_id, title, desc, body, extra_head="", scripts=("/js/site.js"
 <div class="cols">
 <div><p class="foot-h">{WM}</p><p>Your calculator has a secret arcade. A student project for the TI-84 Plus CE, run by a tiny AI called Sark.</p>
 <p>Not affiliated with or endorsed by Texas Instruments. TI-84 Plus CE is a trademark of Texas Instruments.</p></div>
-<div><p class="foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/#games">The six games</a></li><li><a href="/install">Install guide</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/brand">Brand kit</a></li></ul></div>
+<div><p class="foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/#games">The six games</a></li><li><a href="/install">Install guide</a></li><li><a href="/install#trouble">Troubleshooting</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/brand">Press kit</a></li>{f'<li><a href="{esc(FEEDBACK)}">Report a problem</a></li>' if FEEDBACK else ""}</ul></div>
 <div><p class="foot-h">Built on</p><ul>
 <li><a href="{ARTIFICE}">arTIfiCE</a> by YvanTT (GPL-3.0)</li>
 <li><a href="https://github.com/MateoConLechuga/Cesium">Cesium</a> by Matt Waltz (BSD-3)</li>
@@ -72,7 +78,7 @@ def page(path, page_id, title, desc, body, extra_head="", scripts=("/js/site.js"
 <li>Type: Atkinson Hyperlegible (OFL)</li></ul>
 <p class="small"><a href="/downloads#credits">Full credits and licences</a></p></div>
 </div>
-<p class="small" style="margin-top:32px">&copy; {YEAR} ORRERY. Use at your own risk, and never in exams.</p>
+<p class="small foot-base"><span>&copy; {YEAR} ORRERY &middot; {VERSION}</span><span>Use at your own risk, and never in exams.</span></p>
 </div></footer>
 {"".join(f'<script src="{s}" defer></script>' for s in scripts)}
 </body>
@@ -131,21 +137,25 @@ FEATURES = [
 
 def home():
     games = "".join(
-        f'<article class="game g-{g}"><img src="/img/shots/{g}.png" width="320" height="240" alt="{esc(GAME_ALT[g])}" decoding="async">'
-        f'<h3>{esc(n)}</h3><p class="tl">{esc(tl)}</p><p>{esc(d)}</p></article>' for g, n, tl, d, _ in GAMES)
+        f'<article class="game g-{g}"><img src="/img/shots/{g}.png" width="320" height="240" alt="{esc(GAME_ALT[g])}" decoding="async" loading="lazy">'
+        f'<h3>{esc(n)}{" <span class=" + chr(34) + "chip chip--acc" + chr(34) + ">Original</span>" if g == "echo" else ""}</h3><p class="tl">{esc(tl)}</p><p>{esc(d)}</p></article>' for g, n, tl, d, _ in GAMES)
     feats = "".join(f'<li style="{c}"><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for t, d, c in FEATURES)
-    quotes = [("HI. I'M SARK. I RUN THIS PLACE."), ("ONE MORE? I KNOW YOU WANT TO."), ("I'VE SEEN BETTER FROM A TI-83."),
-              ("EVEN THE ROUNDING ERRORS WON."), ("BOLD STRATEGY. ZERO RESULTS.")]
-    q = "".join(f'<p class="quote mb0"><b>SARK</b>{esc(x)}</p>' for x in quotes)
+    # every line is one Sark really says in the program
+    quotes = ["HI. I'M SARK. I RUN THIS PLACE.", "BACK ALREADY? 25 GAMES IN.", "ONE MORE? I KNOW YOU WANT TO.", "I'VE SEEN BETTER FROM A TI-83.",
+              "EVEN THE ROUNDING ERRORS WON.", "BOLD STRATEGY. ZERO RESULTS."]
+    q = "".join(f'<p class="quote mb0"><b>SARK</b><span>{esc(x)}</span></p>' for x in quotes)
     hero = f"""
 <section class="hero"><div class="wrap">
 <div>
-<span class="eyebrow">For the TI-84 Plus CE</span>
+<span class="eyebrow">For the TI-84 Plus CE &middot; {VERSION}</span>
 <h1><span class="wm" aria-label="ORRERY">{"".join(f'<b aria-hidden="true">{c}</b>' for c in "ORRERY")}</span></h1>
 <p class="tag">Your calculator has a secret arcade.</p>
 <p class="lede">Six games, one tiny AI called Sark, and a 30 KB program that lives in your calculator's archive. Scores survive resets. No phone, no wifi, no app store.</p>
-<div class="row"><a class="btn" href="/install">Get ORRERY</a><a class="btn btn--ghost" href="/downloads">Download the pack</a></div>
-<div class="facts" aria-label="At a glance"><span class="chip">6 games</span><span class="chip">1 Sark</span><span class="chip">30 KB</span><span class="chip">Free</span><span class="chip">Every file and step included</span></div>
+<div class="row"><a class="btn" href="/install">Get ORRERY free</a><a class="btn btn--ghost" href="#games">See the games</a></div>
+<p class="assure">No account. No ads. A pictured guide for every OS up to 5.8.5.</p>
+<dl class="hud" aria-label="At a glance">
+<div><dt>Games</dt><dd>6</dd></div><div><dt>Host</dt><dd>Sark</dd></div><div><dt>Size</dt><dd>30 KB</dd></div><div><dt>Price</dt><dd>Free</dd></div>
+</dl>
 </div>
 <div class="stage">
 <span class="bezel"><canvas id="splash" width="320" height="240" role="img" aria-label="ORRERY's start-up screen playing live: Sark ignites, three orbits draw, six planets in the game colours appear, and the name ORRERY scans in."></canvas></span>
@@ -161,14 +171,14 @@ def home():
 <div class="split">
 <div><span class="eyebrow">Your host</span><h2>The only bot in the building.</h2>
 <p class="lede">Sark sits at the centre of the hub. The six games orbit him. He greets you, remembers what you played, and comments on how it went.</p>
-<div class="quotes">{q}</div></div>
+<div class="quotes" id="sark-lines">{q}</div></div>
 {shot("hub", "The ORRERY hub: Sark at the centre, six game tiles on an orbit around him, and the line: Hi. I'm Sark. I run this place.", "Sark at the centre, the six games on his orbit", big=True)}
 </div>""", cls="")
     feat = sec("features", f"""<span class="eyebrow">Details</span><h2>Small things, done properly.</h2><ul class="features" style="margin-top:32px">{feats}</ul>""")
     how = sec("how", f"""
 <span class="eyebrow">Getting it on your calculator</span><h2>Three steps. Everything is here.</h2>
 <p class="lede">If your calculator is on OS 5.5 or newer, TI has blocked programs like ORRERY. The community project arTIfiCE switches them back on. It only restores that one ability, and you can remove it again. The guide walks you through every key press.</p>
-<ol class="orbit" style="margin-top:32px">
+<ol class="orbit orbit--row" style="margin-top:32px">
 <li><h3>Check your OS</h3><p>Press {k("2nd", "+")} then {k("1")}. Read the first three numbers of the version.</p></li>
 <li><h3>Grab the pack</h3><p>One ZIP with ORRERY, the libraries it needs, the jailbreak and a launcher. <a href="/downloads">See what is inside</a>.</p></li>
 <li><h3>Follow your path</h3><p>Pick the path that matches your OS and follow it step by step, with a picture of what to expect at each one.</p><p><a class="btn btn--sm" href="/install">Open the install guide</a></p></li>
@@ -182,40 +192,46 @@ def home():
         faq("What does it cost?", "<p>Nothing. The bundled tools keep their own open licences; see the <a href=\"/downloads#credits\">credits</a>.</p>"),
     ])
     faq_sec = sec("faq", f'<span class="eyebrow">Before you start</span><h2>Quick answers</h2><div class="faq" style="margin-top:24px">{faqs}</div>')
-    cta = f'<section class="cta-band"><div class="wrap"><h2>Ready to launch?</h2><p class="lede">The guide takes you from "I have a calculator" to the ORRERY hub, one step at a time.</p><div class="row"><a class="btn" href="/install">Get ORRERY</a><a class="btn btn--ghost" href="/brand">Press kit</a></div></div></section>'
+    cta = f'''<section class="cta-band"><div class="wrap"><span class="eyebrow">Free, start to finish</span><h2>Ready to launch?</h2>
+<p class="lede">The guide takes you from "I have a calculator" to the ORRERY hub, one step at a time, with a picture of what you should see at every step.</p>
+<div class="row"><a class="btn" href="/install">Open the install guide</a><a class="btn btn--ghost" href="/downloads">Browse the files</a></div></div></section>'''
     ld = json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ORRERY", "applicationCategory": "GameApplication",
-                     "operatingSystem": "TI-84 Plus CE", "description": "A free pocket arcade for the TI-84 Plus CE: six games and one tiny AI called Sark in a 30 KB program.",
+                     "operatingSystem": "TI-84 Plus CE", "softwareVersion": VERSION.lstrip("v"), "fileSize": f'{MAN["orrery"]["size"] // 1024} KB',
+                     "description": "A free pocket arcade for the TI-84 Plus CE: six games and one tiny AI called Sark in a 30 KB program.",
+                     "image": SITE + "/og.png", "downloadUrl": SITE + "/downloads",
                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": SITE + "/"})
+    import re
+    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": m.group(1), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", m.group(2)).strip()}}
+        for m in re.finditer(r"<summary>(.*?)</summary><div class=\"body\">(.*?)</div></details>", faqs, re.S)]})
     body = hero + games_sec + '<hr class="rule">' + sark + '<hr class="rule">' + feat + '<hr class="rule">' + how + '<hr class="rule">' + faq_sec + cta
     return page("index", "home", "ORRERY: your calculator has a secret arcade",
                 "ORRERY is a free pocket arcade for the TI-84 Plus CE: ECHO, SNAKE, 2048, BRICKS, FOUR and XO in one 30 KB program, hosted by a tiny AI called Sark. Every file and every step included.",
-                body, extra_head=f'<script type="application/ld+json">{ld}</script>', scripts=("/js/hero.js", "/js/site.js"))
+                body, extra_head=f'<script type="application/ld+json">{ld}</script><script type="application/ld+json">{faq_ld}</script>', scripts=("/js/hero.js", "/js/site.js"))
 
 
 # =============================================================================================== INSTALL
 def install():
     pack = MAN["pack"]
     pack_btn = f'<a class="btn" href="/files/{pack["file"]}" download>Download the pack ({kb(pack["size"])})</a>'
-    glance = """
-<div class="tablewrap"><table><thead><tr><th>Your OS</th><th>Path</th><th>You will use</th></tr></thead><tbody>
-<tr><td>5.4 or older</td><td>C</td><td>ORRERY and the libraries. No jailbreak needed.</td></tr>
-<tr><td>5.5 to 5.8.4</td><td>A</td><td>ORRERY, libraries, arTIfiCE v2.1 and Cesium.</td></tr>
-<tr><td>5.8.5</td><td>B</td><td>ORRERY, libraries, arTIfiCE v3 (two files), TI's Inequalz app, and AsmHook2 (installed for you).</td></tr>
-</tbody></table></div>"""
+    def opt(v, os_, tag, cls, what, uses, n):
+        return (f'<label class="opt"><input type="radio" name="path" value="{v}"><span class="face">'
+                f'<em class="ptag {cls}">Path {v.upper()} &middot; {tag}</em><b>{os_}</b><span>{what}</span>'
+                f'<span class="uses">{uses} &middot; {n} steps</span></span></label>')
     picker = f"""
 <fieldset class="picker"><legend>Which OS is your calculator on?</legend>
 <div class="opts">
-<label class="opt"><input type="radio" name="path" value="a"><span class="face"><b>5.5 to 5.8.4</b><span>Path A: arTIfiCE v2.1 and Cesium. The path ORRERY was built and tested on.</span></span></label>
-<label class="opt"><input type="radio" name="path" value="b"><span class="face"><b>5.8.5</b><span>Path B: arTIfiCE v3 and AsmHook2. Follows arTIfiCE's official steps.</span></span></label>
-<label class="opt"><input type="radio" name="path" value="c"><span class="face"><b>5.4 or older</b><span>Path C: no jailbreak needed. The short one.</span></span></label>
+{opt("a", "5.5 to 5.8.4", "Tested", "ptag--ok", "arTIfiCE v2.1 switches assembly back on, Cesium launches ORRERY. The path ORRERY was built and tested on.", "ORRERY, libraries, arTIfiCE v2.1, Cesium", "%A%")}
+{opt("b", "5.8.5", "Official steps", "", "arTIfiCE v3 works through TI's Inequalz app and installs AsmHook2 for you.", "ORRERY, libraries, arTIfiCE v3 (two files), Inequalz", "%B%")}
+{opt("c", "5.4 or older", "Shortest", "ptag--ok", "TI had not blocked assembly yet, so there is no jailbreak at all.", "ORRERY and the libraries", "%C%")}
 </div></fieldset>
-<p id="pickhint" class="pickhint">Pick your OS above and your steps appear below. Not sure which one you have? Use the check just above.</p>"""
+<p id="pickhint" class="pickhint">Pick your OS above and your steps appear below. Not sure which one you have? Check it just above.</p>"""
 
     about = lcd_os([("ABOUT", "sel"), "TI-84 PLUS CE", "", "OS VERSION:", "  5.8.2.XXXX", "", "READ THE FIRST THREE", "NUMBERS: 5.8.2"],
                    "Calculator screen titled About showing the model name and an OS version that begins 5.8.2", status=False,
                    caption="Your screen shows a few more digits after the version. Ignore them.")
     check = f"""
-<h3>First, find your OS version</h3>
+<span class="eyebrow">Step 2</span><h2>Find your OS version</h2>
 <div class="pair">{kp_fig(["2nd", "+", "1"], "Press 2nd, then +, then 1")}{about}</div>
 <p>Press {k("2nd")} {k("+")} to open the Memory menu, then {k("1")} for About. Note the first three numbers (for example <strong>5.8.2</strong>).</p>
 {note("warn", "Do not update your OS to try to fix things", "<p>TI does not allow going back to an older OS once you update. Leave the calculator on the version it has now.</p>")}"""
@@ -227,7 +243,7 @@ def install():
 <li><span><strong>TI Connect CE</strong> on the computer (<a href="{TI_CONNECT}">free from TI</a>; Windows, macOS and a ChromeOS version). On Linux use <a href="{TILP}">TILP</a>.</span></li>
 <li><span>The <strong>ORRERY install pack</strong>: one ZIP with every file this guide uses. {pack_btn.replace('class="btn"', 'class="btn btn--sm"')}</span></li>
 </ul>
-{note("warn", "Read this once", "<p>This is a community workaround, not an official TI feature. Use it at your own risk; we are not affiliated with TI. Back up anything you care about before you start. Never use games in an exam, and note that Press-to-Test mode removes the jailbreak files anyway.</p>")}"""
+{note("warn", "Read this once", "<p>This is a community workaround, not an official TI feature. Use it at your own risk; we are not affiliated with TI. Back up anything you care about before you start. Never use games in an exam; Press-to-Test mode removes the jailbreak files anyway.</p>")}"""
 
     folder_fig = lambda hot: sch_fig(sch_folder([("1_ORRERY", "1" in hot), ("2a_arTIfiCE_OS5.5-5.8.4", "2a" in hot), ("2b_arTIfiCE_OS5.8.5", "2b" in hot), ("3_Cesium", "3" in hot), ("licenses", False)]),
                                      "Unzip the pack. The folders you need for this path are highlighted.")
@@ -237,6 +253,9 @@ def install():
 <p class="small">Chromebook? Use <a href="{TI_CONNECT}">TI Connect CE for ChromeOS</a>. Linux? Use <a href="{TILP}">TILP</a>.</p>""")
 
     first_launch_keys = f"""<p>Arrow keys walk around the orbit, {k("2nd")} plays, {k("mode")} opens the menu, {k("clear")} quits. Every game shows its own controls along the bottom.</p>"""
+
+    # site.js fills the progress slot once a step is ticked off
+    PATH_TOOLS = '<p class="path-tools"><a class="btn btn--sm btn--ghost" href="#paths">Change OS</a><span class="prog" data-prog hidden></span></p>'
 
     # ---------------- Path A
     a_steps = "".join([
@@ -261,10 +280,11 @@ def install():
 <p>If <strong>A</strong> is gone after a RAM reset, send <code>arTIfiCE_v2.1.8xp</code> again. ORRERY and Cesium live in the archive and stay put.</p>"""),
     ])
     path_a = f"""<section class="path" id="path-a" data-path="a"><div class="wrap"><header><span class="eyebrow">Path A</span><h2>OS 5.5 to 5.8.4</h2>
-<p>You will use <strong>arTIfiCE v2.1</strong> to switch assembly programs back on, and <strong>Cesium</strong> to launch ORRERY. This is the path ORRERY was built and tested on (OS 5.8.2).</p></header>
+<p>You will use <strong>arTIfiCE v2.1</strong> to switch assembly programs back on, and <strong>Cesium</strong> to launch ORRERY. This is the path ORRERY was built and tested on (OS 5.8.2).</p>{PATH_TOOLS}</header>
 <ol class="orbit">{a_steps}</ol></div></section>"""
 
     # ---------------- Path B
+    tell = f' <a href="{esc(FEEDBACK)}">Tell us how it went</a>; it helps the next person.' if FEEDBACK else ""
     inequalz_apps = lcd_os([("APPLICATIONS", "sel"), "1:FINANCE...", "  ...", ("7:INEQUALZ", "sel"), "  ..."], "Illustration of the Applications list with Inequalz highlighted", status=True,
                            caption="Inequalz is in the Apps list on most calculators.")
     y_screen = lcd_os(["X=  PLOT1 PLOT2 PLOT3", "\\Y1=", "\\Y2=", "\\Y3=", "\\Y4=", "\\Y5="], "Illustration of the Inequalz Y equals screen with empty equations Y1 to Y5", status=True,
@@ -286,12 +306,12 @@ def install():
 {note("info", "If Inequalz says CONFLICTING APPS", "<p>Choose option 2. Inequalz still works; just open AsmHook2 again after leaving it.</p>")}"""),
         step("Send ORRERY and the libraries", f"""<p>Send <code>clibs.8xg</code> and <code>ORRERY.8xp</code> (folder 1), choosing <strong>Archive</strong> if asked.</p>{sch_fig(sch_drag(["clibs.8xg", "ORRERY.8xp"]), "Same as Path A")}"""),
         step("Launch ORRERY", f"""<p>Press {k("prgm")}, pick <strong>ORRERY</strong>, then {k("enter")} twice.</p>
-{note("ill", "Not yet tested with ORRERY", "<p>We built and tested ORRERY on OS 5.8.2. If ORRERY does not show up or will not start on 5.8.5, send the Cesium installer (folder 3), run it from the Program menu, then use Cesium: <code>apps</code> &rarr; Cesium &rarr; ORRERY. Please tell us what happens.</p>")}
+{note("ill", "Not yet tested with ORRERY", "<p>We built and tested ORRERY on OS 5.8.2. If ORRERY does not show up or will not start on 5.8.5, send the Cesium installer (folder 3), run it from the Program menu, then use Cesium: <code>apps</code> &rarr; Cesium &rarr; ORRERY." + tell + "</p>")}
 <div class="pair">{shot("splash", "The ORRERY start-up screen", "What you should see")}{shot("hub-sark", "The ORRERY hub", "Then the hub")}</div>"""),
         step("Next time", f"""<p>After a RAM reset, open <strong>AsmHook2</strong> again from the Apps list. No computer needed.</p>"""),
     ])
     path_b = f"""<section class="path" id="path-b" data-path="b"><div class="wrap"><header><span class="eyebrow">Path B</span><h2>OS 5.8.5</h2>
-<p>arTIfiCE v2 does not work on 5.8.5, so this path uses <strong>arTIfiCE v3</strong>, which relies on TI's Inequalz app and installs a small helper called <strong>AsmHook2</strong>. These steps follow arTIfiCE's official instructions.</p></header>
+<p>arTIfiCE v2 does not work on 5.8.5, so this path uses <strong>arTIfiCE v3</strong>, which relies on TI's Inequalz app and installs a small helper called <strong>AsmHook2</strong>. These steps follow arTIfiCE's official instructions.</p>{PATH_TOOLS}</header>
 <ol class="orbit">{b_steps}</ol></div></section>"""
 
     # ---------------- Path C
@@ -304,19 +324,18 @@ def install():
 {note("warn", "Keep it that way", "<p>Do not update your calculator's OS. TI does not allow going back, and OS 5.5 and newer needs the jailbreak (Paths A and B).</p>")}"""),
     ])
     path_c = f"""<section class="path" id="path-c" data-path="c"><div class="wrap"><header><span class="eyebrow">Path C</span><h2>OS 5.4 or older</h2>
-<p>On these versions TI had not blocked assembly programs yet, so you do not need arTIfiCE or Cesium.</p></header>
+<p>On these versions TI had not blocked assembly programs yet, so you do not need arTIfiCE or Cesium.</p>{PATH_TOOLS}</header>
 <ol class="orbit">{c_steps}</ol></div></section>"""
 
     # ---------------- Shared
     first = sec("first-launch", f"""
 <span class="eyebrow">After it starts</span><h2>Your first five minutes</h2>
-<div class="split"><div>
 <p class="lede">The hub is a ring of six games around Sark. Walk the ring with the arrow keys and press {k("2nd")} to play.</p>
-<ul><li>{k("2nd")} plays the highlighted game. {k("mode")} opens the menu: stats, how-to cards, Daily Snake, contrast, reset, about.</li>
+<ul class="keylist"><li>{k("2nd")} plays the highlighted game. {k("mode")} opens the menu: stats, how-to cards, Daily Snake, contrast, reset, about.</li>
 <li>{k("clear")} pauses in a game and goes back in menus. In the hub it quits ORRERY.</li>
 <li>{k("y=")} hides the screen behind a plain graph. Any key brings it back.</li>
-<li>The first time you open a game, a how-to card appears. Find them all again under <strong>How to play</strong> in the menu.</li></ul></div>
-<div class="pair">{shot("menu", "The ORRERY menu with Stats highlighted, then How to play, Daily Snake, Contrast, Reset scores and About", "The menu (MODE in the hub)")}{shot("howto", "A how-to card for 2048 explaining the controls", "A how-to card")}</div></div>""")
+<li>The first time you open a game, a how-to card appears. Find them all again under <strong>How to play</strong> in the menu.</li></ul>
+<div class="pair">{shot("menu", "The ORRERY menu with Stats highlighted, then How to play, Daily Snake, Contrast, Reset scores and About", "The menu (MODE in the hub)")}{shot("howto", "A how-to card for 2048 explaining the controls", "A how-to card")}</div>""")
 
     faqs = "".join([
         faq("ERR:INVALID when I start ORRERY", f"""<div class="pair">{lcd_os([("ERR:INVALID", "hd"), ("1:QUIT", "sel")], "Illustration of the calculator error screen showing ERR:INVALID with Quit highlighted", status=False)}<div>
@@ -331,22 +350,33 @@ def install():
         faq("I am taking an exam", "<p>Do not use ORRERY in exams. Press-to-Test mode removes the jailbreak files; after the exam you will need to send them and switch assembly on again.</p>"),
         faq("I cannot find Cesium in the Apps list", "<p>Run the Cesium installer again: <code>prgm</code> &rarr; <strong>A</strong> (arTIfiCE), pick <strong>CESIUM</strong> and run it. If CESIUM is missing from the list, resend <code>cesium_english.zx0.8xp</code>.</p>"),
     ])
-    trouble = sec("trouble", f'<span class="eyebrow">If something goes wrong</span><h2>Troubleshooting</h2><div class="faq" style="margin-top:24px">{faqs}</div>')
+    stuck = f'<p class="small" style="margin-top:24px">Still stuck? <a href="{esc(FEEDBACK)}">Report a problem</a> and say which path, which step, and what the screen shows.</p>' if FEEDBACK else ""
+    trouble = sec("trouble", f'<span class="eyebrow">If something goes wrong</span><h2>Troubleshooting</h2><div class="faq" style="margin-top:24px">{faqs}</div>{stuck}')
 
     unin = sec("uninstall", f"""
 <span class="eyebrow">Changing your mind</span><h2>Uninstall</h2>
 <div class="faq">{faq("Remove ORRERY and its scores", f'<p>Press {k("2nd")} {k("+")} {k("2")} for Memory Management. Open <strong>Prgm</strong>, highlight <strong>ORRERY</strong> and press {k("del")}. Then open <strong>AppVars</strong> and delete <strong>OrreryS</strong>, which holds your scores. Back up first if you want to keep them.</p>')}
 {faq("Remove arTIfiCE, Cesium and AsmHook2", '<p>arTIfiCE\'s author suggests deleting the arTIfiCE variables from the Memory menu, deleting Cesium or AsmHook2 if you installed them, and then doing a RAM reset. Archive or back up anything you want to keep first. Cesium\'s own readme describes removing the Cesium app and its AppVar from the same menu.</p>')}</div>""")
 
+    n_steps = {key: s.count('<li class="st">') for key, s in (("A", a_steps), ("B", b_steps), ("C", c_steps))}
+    for key, n in n_steps.items():
+        picker = picker.replace(f"%{key}%", str(n))
     head = f"""
-<section style="padding-bottom:0"><div class="wrap">
+<section class="ihead"><div class="wrap">
 <span class="eyebrow">Install guide</span><h1>Get ORRERY on your calculator</h1>
-<p class="lede">Pick your path and follow the numbered steps. Every step shows what to press and what you should see.</p>
-<div class="row"><span class="chip chip--real">Real screen = a frame from ORRERY</span><span class="chip chip--ill">Illustration / Schematic = drawn for this guide</span></div>
-{note("ill", "About the pictures", "<p>Screens with a green <em>Real screen</em> tag are frames captured from ORRERY itself. Light calculator screens, keypads and computer diagrams are drawn illustrations; yours will look a little different.</p>")}
+<p class="lede">Three stages, one at a time. Every step shows exactly what to press and what you should see.</p>
+<ol class="map" aria-label="Stages of this guide">
+<li><a href="#need"><b>1</b><span>What you need</span></a></li>
+<li><a href="#check"><b>2</b><span>Find your OS</span></a></li>
+<li><a href="#paths"><b>3</b><span>Follow your steps</span></a></li>
+</ol>
 </div></section>
-<section style="padding-top:var(--s5)"><div class="wrap"><h2>What you need</h2>{need}<h2 style="margin-top:48px">At a glance</h2>{glance}</div></section>
-<section id="paths" style="padding-top:var(--s5)"><div class="wrap">{check}<hr class="rule" style="margin:48px 0">{picker}</div></section>"""
+<section id="need" class="tight"><div class="wrap"><span class="eyebrow">Step 1</span><h2>What you need</h2>{need}
+<p class="legend"><span class="chip chip--real">Real screen</span> a frame captured from ORRERY. <span class="chip chip--ill">Illustration</span> drawn for this guide; your screen will look a little different.</p></div></section>
+<hr class="rule">
+<section id="check" class="tight"><div class="wrap">{check}</div></section>
+<hr class="rule">
+<section id="paths" class="tight"><div class="wrap"><span class="eyebrow">Step 3</span>{picker}</div></section>"""
     body = head + path_a + path_b + path_c + '<hr class="rule">' + first + '<hr class="rule">' + trouble + unin
     return page("install", "install", "Install ORRERY on your TI-84 Plus CE: step-by-step guide",
                 "A pictured, step-by-step guide to putting ORRERY on a TI-84 Plus CE, including the arTIfiCE jailbreak for OS 5.5 to 5.8.5. Every file included.", body)
@@ -363,16 +393,16 @@ def downloads():
         by = f'<p class="small">By {esc(e["author"])}</p>' if e.get("author") else ""
         return (f'<article class="file" style="--acc:var({acc})"><h3>{esc(e["title"])}</h3><p>{esc(e["what"])}</p>{by}'
                 f'<div class="meta">{shows}<span class="chip">{kb(e["size"])}</span>{lic}</div>'
-                f'<div class="hash"><b>SHA-256</b>{e["sha256"]}</div>'
-                f'<div class="row"><a class="btn btn--sm" href="/files/{e["file"]}" download>Download</a>'
-                f'<button class="btn btn--sm btn--ghost" type="button" data-copy="{e["sha256"]}">Copy SHA-256</button>{src}</div></article>')
+                f'<div class="hash"><b>File</b><span class="fn">{esc(e["file"])}</span></div><div class="hash"><b>SHA-256</b>{e["sha256"]}</div>'
+                f'<div class="row"><a class="btn btn--sm" href="/files/{e["file"]}" download aria-label="Download {esc(e["file"])}">Download</a>'
+                f'<button class="btn btn--sm btn--ghost" type="button" data-copy="{e["sha256"]}" aria-label="Copy the SHA-256 of {esc(e["file"])}">Copy SHA-256</button>{src}</div></article>')
     o = card(MAN["orrery"], "--core")
     libs = "".join(card(e, "--sky") for e in MAN["libs"])
     jb = "".join(card(e, "--violet") for e in MAN["jailbreak"])
     sh = "".join(card(e, "--orange") for e in MAN["shell"])
-    big = f"""<div class="bigdl"><div><span class="eyebrow">Easiest</span><h2>The whole pack in one ZIP</h2>
-<p class="mb0">ORRERY, the libraries, both arTIfiCE versions and Cesium, sorted into numbered folders with the licences and a short README. {kb(pack["size"])}.</p></div>
-<div><a class="btn" href="/files/{pack["file"]}" download>Download the pack</a>
+    big = f"""<div class="bigdl"><div><span class="eyebrow">Easiest &middot; recommended</span><h2>The whole pack in one ZIP</h2>
+<p class="mb0">ORRERY, the libraries, both arTIfiCE versions and Cesium, sorted into numbered folders that match the install guide, with the licences and a short README.</p></div>
+<div><a class="btn" href="/files/{pack["file"]}" download>Download the pack ({kb(pack["size"])})</a>
 <p class="mb0 sha-line"><span class="eyebrow">SHA-256</span> <code class="sha">{pack["sha256"]}</code> <button class="btn btn--sm btn--ghost" type="button" data-copy="{pack["sha256"]}">Copy</button></p></div></div>"""
     when = f"""
 <div class="tablewrap"><table><thead><tr><th>Your OS</th><th>Send these</th></tr></thead><tbody>
@@ -402,14 +432,15 @@ def downloads():
 </tbody></table></div>
 <p style="margin-top:16px">These files are shared under their own licences, unmodified, with their licence texts in the pack. ORRERY is not affiliated with Texas Instruments. See also <a href="/files/licenses/SOURCES.txt">where each file came from</a>.</p>"""
     body = (sec("top", f'<span class="eyebrow">Downloads</span><h1>Every file you need</h1><p class="lede">Grab the one ZIP, or pick files one by one. Where each file comes from, and its licence, is listed right on its card.</p><p id="copied" class="sr-only" aria-live="polite"></p>{big}')
-            + sec("which", f'<h2>Which files do I send?</h2>{when}')
-            + sec("orrery", f'<span class="eyebrow">Everyone</span><h2>ORRERY</h2><div class="files">{o}</div>')
-            + sec("libs", f'<span class="eyebrow">Everyone</span><h2>Libraries</h2><p class="groupnote">ORRERY is written in C and borrows graphics, keyboard and save code from the standard CE libraries.</p><div class="files">{libs}</div>')
-            + sec("jailbreak", f'<span class="eyebrow">OS 5.5 and newer</span><h2>Jailbreak: arTIfiCE</h2><p class="groupnote">Pick <strong>one</strong>. v2.1 for OS 5.5 to 5.8.4, v3 (two files, in order) for OS 5.8.5 only. Using v3 on other versions is not supported by its author.</p><div class="files">{jb}</div>')
-            + sec("launcher", f'<span class="eyebrow">Path A, optional on Path B</span><h2>Launcher: Cesium</h2><p class="groupnote">A program launcher. Run it once and it installs the Cesium app, which lists your programs and starts them.</p><div class="files">{sh}</div>')
-            + sec("official", f'<h2>From the official sources</h2>{official}')
-            + sec("verify", f'<h2>Check your downloads</h2>{verify}')
-            + sec("credits", f'<h2>Credits and licences</h2>{credits}'))
+            + sec("which", f'<h2>Which files do I send?</h2>{when}', cls="tight")
+            + '<hr class="rule">'
+            + sec("orrery", f'<span class="eyebrow">Everyone</span><h2>ORRERY and its libraries</h2><p class="groupnote">ORRERY is written in C and borrows graphics, keyboard and save code from the standard CE libraries. Send both.</p><div class="files" id="libs">{o}{libs}</div>', cls="tight")
+            + sec("jailbreak", f'<span class="eyebrow">OS 5.5 and newer</span><h2>Jailbreak: arTIfiCE</h2><p class="groupnote">Pick <strong>one</strong>. v2.1 for OS 5.5 to 5.8.4, v3 (two files, in order) for OS 5.8.5 only. Using v3 on other versions is not supported by its author.</p><div class="files">{jb}</div>', cls="tight")
+            + sec("launcher", f'<span class="eyebrow">Path A, optional on Path B</span><h2>Launcher: Cesium</h2><p class="groupnote">A program launcher. Run it once and it installs the Cesium app, which lists your programs and starts them.</p><div class="files">{sh}</div>', cls="tight")
+            + '<hr class="rule">'
+            + sec("official", f'<h2>From the official sources</h2>{official}', cls="tight")
+            + sec("verify", f'<h2>Check your downloads</h2>{verify}', cls="tight")
+            + sec("credits", f'<h2>Credits and licences</h2>{credits}', cls="tight"))
     return page("downloads", "downloads", "Download ORRERY and everything it needs",
                 "Download ORRERY for the TI-84 Plus CE together with the CE libraries, the arTIfiCE jailbreak and the Cesium launcher. Checksums, sources and licences for every file.", body)
 
@@ -462,7 +493,7 @@ def static_files():
                                                        "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
     pages = ["", "install", "downloads", "brand"]
     (PUB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     + "".join(f"<url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
+                                     + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
 

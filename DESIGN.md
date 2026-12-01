@@ -17,3 +17,9 @@
 ## Honesty about images
 - Dark 320x240 screens are **real frames** from ORRERY's desktop test build (`tools/make_shots.py`).
 - Light calculator-OS screens, keypads and the computer-side diagrams are **drawn illustrations**; they are labelled as such on the page. Replace them with real photos or screenshots by dropping files into `src/img/` (see README).
+
+## Launch review (Nov 2026)
+- **Home:** the hero ends in a status-bar strip (games, host, size, price) styled like the bar across the top of every ORRERY game, plus one risk-reducer line (no account, no ads, a guide for every OS). Sark's lines play in a dialog box like the hub's speech bar, typed out, one per "Poke Sark", never auto-advancing. ECHO wears an "Original" tag because it is the one game nobody has seen before.
+- **Install:** a three-stage map (what you need, find your OS, follow your steps) replaces six blocks of preamble; the picker cards carry what each path sends and how many steps it takes. Every step can be ticked off: it folds to its title so the next step is always on screen, and progress is kept in the browser (people lose their place when a phone locks mid-install).
+- **Header:** pinned on wide screens while reading the guide; on phones the brand and button share a row and the three links sit under them.
+- **Feedback:** `feedback_url` in the config switches on "Report a problem" links. Nothing on the site promises a reply channel while it is empty.

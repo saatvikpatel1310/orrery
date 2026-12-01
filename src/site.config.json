@@ -1,4 +1,6 @@
 {
   "site_url": "https://orrery.vercel.app",
-  "_note": "STAND-IN. Set this to the real address of your Vercel project (or custom domain), then run: python3 tools/build.py. It feeds canonical links, social-share tags and the sitemap."
+  "_note": "STAND-IN. Set this to the real address of your Vercel project (or custom domain), then run: python3 tools/build.py. It feeds canonical links, social-share tags and the sitemap.",
+  "feedback_url": "",
+  "_feedback_note": "Where players report problems or tell you how an install went: a public GitHub issues page, a Google Form, or a mailto: link. Leave empty to hide every 'Report a problem' link."
 }

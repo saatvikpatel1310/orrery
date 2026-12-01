@@ -29,6 +29,80 @@
     window.addEventListener("hashchange", function () { var n = /^#path-([abc])$/.exec(location.hash); if (n) show(n[1], false); });
   }
 
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var store = {
+    get: function (k) { try { var v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
+    set: function (k, v) { try { if (v.length) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) { /* private mode: progress just is not kept */ } }
+  };
+
+  /* Sark's lines: without JS they are a plain list; with JS they become his dialog box, one line at a time, typed out */
+  var lines = document.getElementById("sark-lines");
+  if (lines) {
+    var said = Array.prototype.map.call(lines.querySelectorAll(".quote span"), function (s) { return s.textContent; });
+    if (said.length) {
+      lines.classList.add("talkbox");
+      lines.innerHTML = '<p class="quote mb0"><b>SARK</b><span class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span><span class="sr-only"></span></p>' +
+        '<div class="row"><button class="btn btn--sm btn--ghost" type="button">Poke Sark</button><span class="count" aria-hidden="true"></span></div>';
+      var typed = lines.querySelector(".typed"), sr = lines.querySelector(".sr-only"), count = lines.querySelector(".count"), poke = lines.querySelector("button");
+      var at = 0, timer = 0, io = null;
+      var say = function (i) {
+        clearInterval(timer);
+        var text = said[i], n = 0;
+        sr.textContent = text; count.textContent = (i + 1) + " / " + said.length;
+        if (reduceMotion) { typed.textContent = text; return; }
+        typed.textContent = "";
+        timer = setInterval(function () { n++; typed.textContent = text.slice(0, n); if (n >= text.length) clearInterval(timer); }, 38);
+      };
+      poke.addEventListener("click", function () {
+        if (io) { io.disconnect(); io = null; }   // a poke wins over the "typed on arrival" intro
+        sr.setAttribute("aria-live", "polite"); at = (at + 1) % said.length; say(at);
+      });
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        typed.textContent = said[0]; count.textContent = "1 / " + said.length; sr.textContent = said[0];   // never blank, even if it is never scrolled to
+        io = new IntersectionObserver(function (e) { if (io && e[0].isIntersecting) { io.disconnect(); io = null; say(0); } }, { threshold: 0.6 });
+        io.observe(lines);
+      } else say(0);
+    }
+  }
+
+  /* install steps: tick them off as you go. A finished step folds to its title; progress is kept in this browser only */
+  Array.prototype.forEach.call(document.querySelectorAll(".path[data-path]"), function (p) {
+    var key = "orrery-done-" + p.getAttribute("data-path"), steps = p.querySelectorAll(".orbit > li.st"), prog = p.querySelector("[data-prog]");
+    if (!steps.length) return;
+    var done = store.get(key), paints = [];
+    var paintProg = function () {
+      if (!prog) return;
+      var n = done.length, pct = Math.round(100 * n / steps.length);
+      prog.hidden = n === 0;
+      prog.innerHTML = '<span>' + (n === steps.length ? "All " + n + " steps done" : n + " of " + steps.length + " done") + '</span><i style="--p:' + pct + '%" aria-hidden="true"></i><button class="link-btn" type="button">Start over</button>';
+      prog.querySelector("button").addEventListener("click", function () {
+        done = []; store.set(key, done); paints.forEach(function (f) { f(); }); paintProg();
+        p.querySelector(".orbit").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        var first = p.querySelector(".done-row button"); if (first) first.focus({ preventScroll: true });
+      });
+    };
+    Array.prototype.forEach.call(steps, function (li, i) {
+      var title = li.querySelector("h3").textContent.trim();
+      var row = document.createElement("div"), b = document.createElement("button");
+      row.className = "done-row"; b.type = "button"; b.className = "btn btn--sm btn--ghost";
+      row.appendChild(b); li.appendChild(row);
+      var paint = function () {
+        var on = done.indexOf(i) >= 0;
+        li.classList.toggle("is-done", on);
+        b.textContent = on ? "Show this step again" : "Mark step " + (i + 1) + " done";
+        b.setAttribute("aria-label", (on ? "Show again: step " : "Mark done: step ") + (i + 1) + ", " + title);
+      };
+      paints.push(paint);
+      b.addEventListener("click", function () {
+        var k = done.indexOf(i);
+        if (k >= 0) done.splice(k, 1); else done.push(i);
+        store.set(key, done); paint(); paintProg();
+      });
+      paint();
+    });
+    paintProg();
+  });
+
   var live = document.getElementById("copied");
   Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (b) {
     b.addEventListener("click", function () {

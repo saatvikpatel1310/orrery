@@ -7,7 +7,7 @@ const PAGES = ["/", "/install", "/downloads", "/brand", "/nope"];
 const WIDTHS = [320, 360, 768, 1024, 1280];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"], headless: "new" });
+  const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"], headless: "new" });
   let faults = 0;
   for (const p of PAGES) for (const w of WIDTHS) {
     const pg = await b.newPage(); const errs = [], failed = [];

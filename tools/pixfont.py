@@ -1,10 +1,15 @@
 """Shared helpers: the calculator's glyph table and tiny vector/pixel drawing for the brand kit."""
-import pathlib, math
+import pathlib, math, json, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEN = ROOT.parent / "vertex/tools/genfont.py"
-ns = {}; exec(GEN.read_text().split("data = [[0]")[0], ns)
-G = ns["G"]
-
+if GEN.exists():
+    # the game repo sits next to this one: read the glyphs straight from its font generator
+    ns = {}; exec(GEN.read_text().split("data = [[0]")[0], ns)
+    G = ns["G"]
+else:
+    # standalone checkout: fall back to the same table already embedded in the built splash script
+    _m = re.search(r"var GLYPHS = (\{.*?\});", (ROOT / "public/js/hero.js").read_text(encoding="utf-8"))
+    G = json.loads(_m.group(1))
 # the six game accents, in letter order O R R E R Y (the splash gives each letter one game's colour)
 GAMES = [("ECHO", "#A78BFA", "#33275E"), ("SNAKE", "#4ADE80", "#144A30"), ("2048", "#FACC15", "#55450C"),
          ("BRICKS", "#FB923C", "#5A3012"), ("FOUR", "#38BDF8", "#0E405A"), ("XO", "#F472B6", "#5A2040")]
