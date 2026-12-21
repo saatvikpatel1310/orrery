@@ -11,7 +11,7 @@
 [![Hosted on Vercel](https://img.shields.io/badge/hosted_on-Vercel-EAEDF4?style=flat-square&logo=vercel&logoColor=EAEDF4&labelColor=161A25)](https://vercel.com)
 ![No framework](https://img.shields.io/badge/framework-none-4ADE80?style=flat-square&labelColor=161A25)
 ![Runtime dependencies](https://img.shields.io/badge/runtime_deps-0-FACC15?style=flat-square&labelColor=161A25)
-![Checks](https://img.shields.io/badge/automated_checks-393-FB923C?style=flat-square&labelColor=161A25)
+![Checks](https://img.shields.io/badge/automated_checks-433-FB923C?style=flat-square&labelColor=161A25)
 ![WCAG contrast](https://img.shields.io/badge/WCAG_AA-every_text_node-38BDF8?style=flat-square&labelColor=161A25)
 ![Works without JS](https://img.shields.io/badge/works_without-JavaScript-F472B6?style=flat-square&labelColor=161A25)
 
@@ -325,7 +325,7 @@ The asset tools only need to run when the game itself changes. They need Python 
 
 ## Testing
 
-`tools/verify.js` drives headless Chrome through the running site and runs **393 checks**:
+`tools/verify.js` drives headless Chrome through the running site and runs **433 checks**:
 
 | Area | What is checked |
 |---|---|
@@ -335,8 +335,9 @@ The asset tools only need to run when the game itself changes. They need Python 
 | Downloads | Every file's size and SHA-256 match the manifest and `SHA256SUMS.txt`; the pack passes a ZIP integrity test and contains every file the guide names |
 | Contrast | Every visible text node on every page meets WCAG AA, including all three install paths |
 | Keyboard | Every focusable element is reachable with Tab and shows a visible focus ring |
-| Behaviour | Path picker, deep links, the no-JavaScript fallback, accordions, copy to clipboard, the splash (animates, replays, still under reduced motion), step tracking across a reload, Sark's dialog box, tab keyboard navigation, phone stacking, keypad badges inside the drawing, the pinned header, and no console errors |
-| Stress | Triple-length headings at 320 px and 200% zoom without horizontal scrolling |
+| Behaviour | Path picker, deep links, the no-JavaScript fallback, accordions, copy to clipboard, the splash (animates, replays, still under reduced motion), step tracking across a reload, Sark's dialog box, tab keyboard navigation, phone stacking, keypad badges inside the drawing and in press order, the pinned header, and no console errors |
+| Canonical URLs | Every page's canonical link and share image use the `site_url` from the config |
+| Narrow and tablet screens | At 320, 768 and 900 px: the header wordmark clears the button, calculator-screen illustrations are not cut off, long file names never spill out of their box, and wrapped button labels keep their line spacing; triple-length headings at 320 px and 200% zoom cause no horizontal scrolling |
 
 ```bash
 python3 tools/serve.py &                       # terminal 1

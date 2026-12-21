@@ -44,7 +44,7 @@ p { margin: 0 0 var(--s4); max-width: 68ch; }
 h1, h2, h3, h4 { font-family: var(--font-pixel); font-weight: 400; line-height: 1.25; margin: 0 0 var(--s4); letter-spacing: 0; text-transform: uppercase; }
 h1 { font-size: var(--px-lg); } h2 { font-size: var(--px-md); } h3 { font-size: var(--px-xs); } h4 { font-size: var(--px-xs); }
 ul, ol { padding-left: 1.2em; } li { margin-bottom: var(--s2); }
-code, .mono { font-family: var(--font-mono); font-size: 0.92em; background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; overflow-wrap: anywhere; }   /* long file names break instead of spilling out on phones */
 small, .small { font-size: var(--t-small); color: var(--dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: var(--s4); top: -100px; background: var(--yellow); color: #000; padding: var(--s2) var(--s4); font-family: var(--font-pixel); font-size: var(--px-xs); z-index: 10; }
@@ -70,6 +70,8 @@ main > section + section:not(.cta-band):not(.path) { padding-top: 0; }
 .site-head .wrap { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand cta" "nav nav"; align-items: center; gap: var(--s2) var(--s4); padding-block: var(--s3); }
 .brand { grid-area: brand; display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font-size: var(--px-sm); color: var(--text); justify-self: start; }
 .brand img { width: 32px; height: 32px; image-rendering: pixelated; }
+/* the smallest phones have no room for icon + wordmark + button on one row: keep the wordmark, drop the icon */
+@media (max-width: 359px) { .brand img { display: none; } }
 .head-cta { grid-area: cta; }
 .nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 0 var(--s5); align-items: center; font-family: var(--font-pixel); font-size: var(--px-xs); text-transform: uppercase; }
 .nav a { color: var(--dim); text-decoration: none; padding: var(--s3) 0 var(--s2); border-bottom: 2px solid transparent; }
@@ -89,13 +91,14 @@ main > section + section:not(.cta-band):not(.path) { padding-top: 0; }
 .site-foot .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); max-width: none; margin: var(--s6) 0 0; padding-top: var(--s5); border-top: 2px solid var(--line); }
 
 /* buttons + chips + keys */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); font: 400 var(--px-xs)/1 var(--font-pixel); text-transform: uppercase; text-decoration: none;
-  padding: var(--s4) var(--s5); background: var(--core); color: #0a0c12; border: 2px solid #0a0c12; box-shadow: 4px 4px 0 var(--halo); cursor: pointer; transition: transform var(--ease), box-shadow var(--ease); min-height: 48px; }
+/* line-height 1.25 with 2px less padding: single-line buttons keep their height, and a label that wraps on a phone gets room between its lines */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); font: 400 var(--px-xs)/1.25 var(--font-pixel); text-transform: uppercase; text-decoration: none;
+  padding: calc(var(--s4) - 2px) var(--s5); background: var(--core); color: #0a0c12; border: 2px solid #0a0c12; box-shadow: 4px 4px 0 var(--halo); cursor: pointer; transition: transform var(--ease), box-shadow var(--ease); min-height: 48px; }
 .btn:hover { color: #0a0c12; transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--halo); }
 .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--halo); }
 .btn--ghost { background: transparent; color: var(--text); border-color: var(--line-2); box-shadow: 4px 4px 0 var(--line); }
 .btn--ghost:hover { color: var(--text); border-color: var(--text); }
-.btn--sm { padding: var(--s3) var(--s4); min-height: 40px; box-shadow: 3px 3px 0 var(--halo); }
+.btn--sm { padding: calc(var(--s3) - 2px) var(--s4); min-height: 40px; box-shadow: 3px 3px 0 var(--halo); }
 .btn--sm.btn--ghost { box-shadow: 3px 3px 0 var(--line); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .row { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
@@ -148,7 +151,9 @@ main > section + section:not(.cta-band):not(.path) { padding-top: 0; }
 .sch .ln { stroke: var(--line-2); stroke-width: 2; fill: none; } .sch .arrow { stroke: var(--yellow); stroke-width: 3; fill: none; stroke-dasharray: 6 4; }
 .pair { display: grid; gap: var(--s5); align-items: start; grid-template-columns: minmax(0, 1fr); }
 .pair > * { min-width: 0; }
-@media (min-width: 720px) { .pair { grid-template-columns: auto auto; justify-content: start; gap: var(--s6); } }
+/* side by side only once a keypad (340px) and a full-size LCD (496px) both fit beside the step track; narrower, they stack
+   instead of squeezing the LCD and cutting its lines off */
+@media (min-width: 1000px) { .pair { grid-template-columns: auto auto; justify-content: start; gap: var(--s6); } }
 
 /* home: hero */
 .hero { padding-block: var(--s8) var(--s7); overflow: hidden; }

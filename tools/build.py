@@ -289,7 +289,7 @@ def install():
         step("Switch assembly on: run program A", f"""<p>On the calculator press {k("prgm")}. If it asks, choose the TI-Basic list. The first program is <strong>A</strong>. Press {k("enter")} to paste it, then {k("enter")} again to run it.</p>
 <div class="pair">{kp_fig(["prgm", "enter", "enter"], "prgm, then enter twice")}{lcd_os([("tabs", ["*EXEC", "EDIT", "NEW"]), ("1:A", "sel")], "Calculator Program menu with the EXEC tab open and program A highlighted as the first item", caption="The Program menu. A is first in the list.")}</div>
 <p>arTIfiCE shows a list of your assembly programs. <strong>First time only:</strong> move to <strong>CESIUM</strong> with the arrow keys and run it with {k("enter")}. It installs the Cesium app. Then press {k("mode")} to leave arTIfiCE.</p>
-{note("tip", "Seeing ERR:INVALID later?", "<p>That means arTIfiCE is not active. Run <strong>A</strong> again, leave with <code>mode</code>, then launch.</p>")}"""),
+{note("tip", "Seeing ERR:INVALID later?", "<p>That means arTIfiCE is not active. Run <strong>A</strong> again, leave with " + k("mode") + ", then launch.</p>")}"""),
         step("Open Cesium and launch ORRERY", f"""<p>Press {k("apps")}, pick <strong>Cesium</strong> and press {k("enter")}. You will see your programs. Press {k("log")} (the green <strong>O</strong> above it) to jump to ORRERY, then press {k("2nd")} or {k("enter")} to run it.</p>
 <div class="pair">{kp_fig(["apps", "enter"], "apps, pick Cesium, enter")}{lcd_os([("CESIUM", "hd"), "  APPS", "  USB FLASH DRIVE", ("  ORRERY", "sel"), "  CESIUM"], "Illustration of a Cesium program list with ORRERY highlighted", status=False, caption="Cesium's list. Yours will show your own programs.")}</div>
 <p class="small">Shortcut: {k("on")} + {k("prgm")} opens Cesium from anywhere.</p>"""),
@@ -318,15 +318,15 @@ def install():
 {kp_fig(["2nd", "+", "7", "1", "2"], "2nd, +, 7, 1, 2")}"""),
         connect_step,
         step("Send arTIfiCE.8xp (only this one)", f"""<p>Send <code>1_send_first_arTIfiCE.8xp</code> from folder 2b. <strong>Do not send the second file yet.</strong> On the calculator it shows up as <strong>PPPP</strong>. arTIfiCE's official steps never ask you to run it.</p>
-{sch_fig(sch_drag(["arTIfiCE.8xp"]), "Just this one file, for now")}"""),
+{sch_fig(sch_drag(["1_send_first_arTIfiCE.8xp"], box=172), "Just this one file, for now")}"""),
         step("Open Inequalz and stay on the equation screen", f"""<p>Press {k("apps")}, choose <strong>Inequalz</strong>, press any key past the TI splash and <strong>stay on the Y= screen</strong>.</p>{y_screen}"""),
         step("Send INEQUVAR.8xv", f"""<p>With Inequalz still open on that screen, send <code>2_send_second_INEQUVAR.8xv</code> from folder 2b. The calculator installs <strong>AsmHook2</strong> into your Apps list and restarts by itself.</p>
-{sch_fig(sch_drag(["INEQUVAR.8xv"]), "The second file, while Inequalz is open")}"""),
+{sch_fig(sch_drag(["2_send_second_INEQUVAR.8xv"], box=172), "The second file, while Inequalz is open")}"""),
         step("Turn it on once", f"""<p>Press {k("apps")}, open <strong>AsmHook2</strong> once. After that, assembly programs can be launched from the normal Program menu.</p>
 {note("info", "If Inequalz says CONFLICTING APPS", "<p>Choose option 2. Inequalz still works; just open AsmHook2 again after leaving it.</p>")}"""),
         step("Send ORRERY and the libraries", f"""<p>Send <code>clibs.8xg</code> and <code>ORRERY.8xp</code> (folder 1), choosing <strong>Archive</strong> if asked.</p>{sch_fig(sch_drag(["clibs.8xg", "ORRERY.8xp"]), "Same as Path A")}"""),
         step("Launch ORRERY", f"""<p>Press {k("prgm")}, pick <strong>ORRERY</strong>, then {k("enter")} twice.</p>
-{note("ill", "Not yet tested with ORRERY", "<p>We built and tested ORRERY on OS 5.8.2. If ORRERY does not show up or will not start on 5.8.5, send the Cesium installer (folder 3), run it from the Program menu, then use Cesium: <code>apps</code> &rarr; Cesium &rarr; ORRERY." + tell + "</p>")}
+{note("ill", "Not yet tested with ORRERY", "<p>We built and tested ORRERY on OS 5.8.2. If ORRERY does not show up or will not start on 5.8.5, send the Cesium installer (folder 3), run it from the Program menu, then use Cesium: " + k("apps") + " &rarr; Cesium &rarr; ORRERY." + tell + "</p>")}
 <div class="pair">{shot("splash", "The ORRERY start-up screen", "What you should see")}{shot("hub-sark", "The ORRERY hub", "Then the hub")}</div>"""),
         step("Next time", f"""<p>After a RAM reset, open <strong>AsmHook2</strong> again from the Apps list. No computer needed.</p>"""),
     ])
@@ -361,14 +361,14 @@ def install():
         faq("ERR:INVALID when I start ORRERY", f"""<div class="pair">{lcd_os([("ERR:INVALID", "hd"), ("1:QUIT", "sel")], "Illustration of the calculator error screen showing ERR:INVALID with Quit highlighted", status=False)}<div>
 <p>On OS 5.5 and newer this almost always means assembly is not switched on. Path A: run program <strong>A</strong> ({k("prgm")}, {k("enter")}, {k("enter")}), leave with {k("mode")}, then open Cesium. Path B: open <strong>AsmHook2</strong> from the Apps list.</p>
 <p>Press {k("1")} to quit the error first.</p></div></div>"""),
-        faq("Not enough memory (ERR:MEMORY)", "<p>ORRERY unpacks itself into RAM and needs about 55 KB free to start. Press <code>2nd</code> <code>+</code> <code>2</code> to open Memory Management and archive or delete things sitting in RAM, then try again.</p>"),
+        faq("Not enough memory (ERR:MEMORY)", "<p>ORRERY unpacks itself into RAM and needs about 55 KB free to start. Press " + k("2nd") + " " + k("+") + " " + k("2") + " to open Memory Management and archive or delete things sitting in RAM, then try again.</p>"),
         faq("It asks for missing libraries", "<p>Send <code>clibs.8xg</code> from folder 1. Using a Chromebook and TI Connect CE does not send everything inside the group file? Unzip <code>clibs_separately_in_zip.zip</code> (also in folder 1) and send each file separately.</p>"),
-        faq("Calculator is busy / nothing happens when I send a file", "<p>Quit any running program, press <code>on</code>, wait for the home screen, and send again. Closing and reopening TI Connect CE also helps.</p>"),
+        faq("Calculator is busy / nothing happens when I send a file", "<p>Quit any running program, press " + k("on") + ", wait for the home screen, and send again. Closing and reopening TI Connect CE also helps.</p>"),
         faq("Everything vanished after a reset", "<p>RAM resets clear RAM only. ORRERY, Cesium and your scores are in the archive and stay. What is lost is the jailbreak switch: Path A, run <strong>A</strong> again (resend the file if it is gone). Path B, open <strong>AsmHook2</strong> again.</p>"),
         faq("Daily Snake says CLOCK NOT SET", f"""<p>ORRERY uses the calculator's own clock. Quit to the home screen and press {k("mode")}, then press {k("up")} until <strong>SET CLOCK</strong> is highlighted (from the top, up wraps to the bottom) and press {k("enter")}. Fill in the date and choose Save. If you see TURN CLOCK ON instead, choose that first.</p>
 <div class="pair">{shot("clock", "ORRERY's Clock not set card: Daily Snake needs today's date, with instructions to set the clock from the Mode screen", "The message you are seeing")}{kp_fig(["mode", "up", "up", "up", "enter"], "mode, then up a few times, then enter")}</div>"""),
         faq("I am taking an exam", "<p>Do not use ORRERY in exams. Press-to-Test mode removes the jailbreak files; after the exam you will need to send them and switch assembly on again.</p>"),
-        faq("I cannot find Cesium in the Apps list", "<p>Run the Cesium installer again: <code>prgm</code> &rarr; <strong>A</strong> (arTIfiCE), pick <strong>CESIUM</strong> and run it. If CESIUM is missing from the list, resend <code>cesium_english.zx0.8xp</code>.</p>"),
+        faq("I cannot find Cesium in the Apps list", "<p>Run the Cesium installer again: " + k("prgm") + " &rarr; <strong>A</strong> (arTIfiCE), pick <strong>CESIUM</strong> and run it. If CESIUM is missing from the list, resend <code>cesium_english.zx0.8xp</code>.</p>"),
     ])
     stuck = f'<p class="small" style="margin-top:24px">Still stuck? <a href="{esc(FEEDBACK)}">Report a problem</a> and say which path, which step, and what the screen shows.</p>' if FEEDBACK else ""
     trouble = sec("trouble", f'<span class="eyebrow">If something goes wrong</span><h2>Troubleshooting</h2><div class="faq" style="margin-top:24px">{faqs}</div>{stuck}')

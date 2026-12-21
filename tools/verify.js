@@ -1,10 +1,11 @@
 // Full verification of the built site against a running server.
-// usage: NODE_PATH=/home/claude/pw/node_modules node tools/verify.js [baseurl]
+// usage: NODE_PATH=path/to/node_modules node tools/verify.js [baseurl]   (CHROME=path to Chrome, PYTHON=py on Windows)
 const puppeteer = require("puppeteer-core");
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), cp = require("child_process");
 const BASE = process.argv[2] || "http://127.0.0.1:8765";
 const ROOT = path.join(__dirname, "..");
 const PAGES = ["/", "/install", "/downloads", "/brand", "/404"];
+const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "src/site.config.json"), "utf8")).site_url.replace(/\/$/, "");
 let fails = 0, passes = 0;
 const ok = (c, msg) => { if (c) passes++; else { fails++; console.log("  FAIL:", msg); } };
 const section = t => console.log("\n== " + t);
@@ -27,7 +28,7 @@ const section = t => console.log("\n== " + t);
       return {
         title: document.title, lang: document.documentElement.lang, h1: q("h1").length, skip, dup,
         desc: !!document.querySelector('meta[name=description]')?.content, canon: !!document.querySelector('link[rel=canonical]')?.href,
-        og: !!document.querySelector('meta[property="og:image"]')?.content,
+        og: !!document.querySelector('meta[property="og:image"]')?.content, canonHref: document.querySelector('link[rel=canonical]')?.href || "", ogImg: document.querySelector('meta[property="og:image"]')?.content || "",
         imgNoAlt: q("img").filter(i => !i.hasAttribute("alt")).length, imgNoDim: q("img").filter(i => !(i.getAttribute("width") && i.getAttribute("height"))).length,
         landmarks: ["header", "nav", "main", "footer"].every(t => document.querySelector(t)),
         emptyLinks: q("a").filter(a => !a.getAttribute("href") || (!a.textContent.trim() && !a.getAttribute("aria-label") && !a.querySelector("img[alt]"))).length,
@@ -44,6 +45,7 @@ const section = t => console.log("\n== " + t);
     ok(r.imgNoAlt === 0, `${p}: ${r.imgNoAlt} images without alt`); ok(r.imgNoDim === 0, `${p}: ${r.imgNoDim} images without width/height`);
     ok(r.landmarks, `${p}: landmarks`); ok(r.emptyLinks === 0, `${p}: ${r.emptyLinks} links without text`); ok(r.btnNoName === 0, `${p}: unnamed buttons`);
     ok(r.inputsNoLabel === 0, `${p}: inputs without label`);
+    ok(r.canonHref.startsWith(SITE + "/") && r.ogImg.startsWith(SITE + "/"), `${p}: canonical/og:image not on ${SITE}: ${r.canonHref} ${r.ogImg}`);
     console.log(`  ${p.padEnd(11)} ok: "${r.title.slice(0, 60)}"`);
     await pg.close();
   }
@@ -198,7 +200,7 @@ const section = t => console.log("\n== " + t);
     ok(await pg.evaluate(() => document.querySelector("#path-a .orbit > li.st").classList.contains("is-done") && !document.querySelector("#path-a [data-prog]").hidden), "marking a step done folds it and shows progress");
     await pg.reload({ waitUntil: "networkidle0" });
     ok(await pg.evaluate(() => document.querySelector("#path-a .orbit > li.st").classList.contains("is-done")), "done steps survive a reload");
-    await pg.evaluate(() => document.querySelector("#path-a [data-prog] button").scrollIntoView({ block: "center" }));   // a restored scroll can leave it under the pinned header
+    await pg.evaluate(() => document.querySelector("#path-a [data-prog] button").scrollIntoView({ block: "center", behavior: "instant" }));   // a restored scroll can leave it under the pinned header; instant, because html scrolls smoothly
     await pg.click("#path-a [data-prog] button");
     ok(await pg.evaluate(() => !document.querySelector("#path-a .is-done") && localStorage.getItem("orrery-done-a") === null), "Start over clears progress");
     // home: Sark's dialog box starts with a line and the button moves to the next one
@@ -223,6 +225,9 @@ const section = t => console.log("\n== " + t);
       const out = await kp.evaluate(() => [...document.querySelectorAll(".keypad")].flatMap(svg => { const [, , W, H] = svg.getAttribute("viewBox").split(" ").map(Number);
         return [...svg.querySelectorAll(".badge rect")].filter(r => { const x = +r.getAttribute("x"), y = +r.getAttribute("y"), w = +r.getAttribute("width"), h = +r.getAttribute("height"); return x < 0 || y < 0 || x + w > W || y + h > H; }).map(r => r.nextSibling.textContent); }));
       ok(out.length === 0, `${u}: keypad badges outside the drawing: ${out}`);
+      const order = await kp.evaluate(() => [...document.querySelectorAll(".keypad")].flatMap(svg => { const b = [...svg.querySelectorAll(".badge")].map(g => ({ n: +g.textContent, x: +g.querySelector("rect").getAttribute("x"), y: +g.querySelector("rect").getAttribute("y") }));
+        return b.filter(a => b.some(c => c.y === a.y && c.x > a.x && c.x - a.x < 30 && c.n < a.n)).map(a => a.n); }));
+      ok(order.length === 0, `${u}: repeated key presses read right to left: ${order}`);
       await kp.close();
     }
     await pg.bringToFront();
@@ -244,7 +249,27 @@ const section = t => console.log("\n== " + t);
     const pz = await b.newPage(); await pz.setViewport({ width: 640, height: 800, deviceScaleFactor: 2 });   // 200% zoom of a 1280 window
     await pz.goto(BASE + "/", { waitUntil: "networkidle0" });
     ok((await pz.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, "no horizontal scroll at 640px / 2x");
-    console.log("  layout bends, does not break");
+    for (const w of [320, 768, 900]) {
+      const pn = await b.newPage(); await pn.setViewport({ width: w, height: 800 });
+      for (const u of ["/install#path-a", "/install#path-b", "/downloads"]) {
+        await pn.goto(BASE + u, { waitUntil: "networkidle0" }); await pn.evaluate(() => { document.querySelectorAll("details").forEach(d => d.open = true); return document.fonts.ready; });
+        const r = await pn.evaluate(() => {
+          const vis = e => !e.closest("[hidden]") && e.getClientRects().length;
+          const br = document.querySelector(".brand"), wm = br.querySelector(".wm").getBoundingClientRect(), cta = document.querySelector(".head-cta").getBoundingClientRect();
+          return { brand: br.scrollWidth <= br.clientWidth && (wm.right <= cta.left || wm.bottom <= cta.top),
+            lcd: [...document.querySelectorAll(".lcd .ln, .lcd .hd")].filter(e => vis(e) && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim()),
+            spill: [...document.querySelectorAll("main p, main li")].filter(e => vis(e) && !e.closest(".tablewrap, .orbit--row") && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 30)),
+            btn: [...document.querySelectorAll(".btn")].filter(e => vis(e) && parseFloat(getComputedStyle(e).lineHeight) < parseFloat(getComputedStyle(e).fontSize) * 1.2).length };
+        });
+        ok(r.brand, `${u} @${w}: header wordmark overlaps the button`);
+        // at 320px the LCD illustrations crop their widest rows on purpose (like the status bar), since the pixel font cannot shrink below 16px
+        if (w >= 768) ok(r.lcd.length === 0, `${u} @${w}: calculator screen lines cut off: ${r.lcd.slice(0, 3)}`);
+        ok(r.spill.length === 0, `${u} @${w}: text spills out of its box: ${r.spill.slice(0, 3)}`);
+        ok(r.btn === 0, `${u} @${w}: ${r.btn} buttons with no room between wrapped lines`);
+      }
+      await pn.close();
+    }
+    console.log("  layout bends, does not break; header, screens, file names and buttons fit at 320, 768 and 900px");
   }
 
   await b.close();
