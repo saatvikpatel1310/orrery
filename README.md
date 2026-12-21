@@ -7,16 +7,6 @@
 **The official site for ORRERY, a six-game pocket arcade for the TI-84 Plus CE, hosted by a tiny AI called Sark.**
 <br>A landing page, a pictured step-by-step install guide, a verified downloads page and a press kit, all typeset in the calculator's own 5x7 pixel font.
 
-[![Live site](https://img.shields.io/badge/live-orrery--game.vercel.app-6FA8FF?style=flat-square&labelColor=161A25)](https://orrery-game.vercel.app)
-[![Hosted on Vercel](https://img.shields.io/badge/hosted_on-Vercel-EAEDF4?style=flat-square&logo=vercel&logoColor=EAEDF4&labelColor=161A25)](https://vercel.com)
-![No framework](https://img.shields.io/badge/framework-none-4ADE80?style=flat-square&labelColor=161A25)
-![Runtime dependencies](https://img.shields.io/badge/runtime_deps-0-FACC15?style=flat-square&labelColor=161A25)
-![Checks](https://img.shields.io/badge/automated_checks-433-FB923C?style=flat-square&labelColor=161A25)
-![WCAG contrast](https://img.shields.io/badge/WCAG_AA-every_text_node-38BDF8?style=flat-square&labelColor=161A25)
-![Works without JS](https://img.shields.io/badge/works_without-JavaScript-F472B6?style=flat-square&labelColor=161A25)
-
-**[Visit the site](https://orrery-game.vercel.app)** · [Install guide](https://orrery-game.vercel.app/install) · [Downloads](https://orrery-game.vercel.app/downloads) · [Press kit](https://orrery-game.vercel.app/brand)
-
 <br>
 
 <img src="docs/readme/splash.gif" alt="ORRERY's start-up animation: a core ignites, three orbits draw in, six coloured planets appear and the name ORRERY scans in letter by letter" width="640">
