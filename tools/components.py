@@ -58,9 +58,11 @@ def keypad(seq, label=None):
             out.append(f'<g class="{"hl" if on else ""}"><rect class="k" x="{x}" y="{y}" width="{kw}" height="{kh}"/>'
                        f'<text x="{x + kw / 2}" y="{y + kh / 2 + 7}">{esc(k)}</text></g>')
             if on:
-                # top-right corner, stepping left for repeated presses of the same key
-                for j, n in enumerate(hl[KEY_ID.get(k, k)]):
-                    badge(x + kw - 4 - j * 22, y - 3, n)
+                # top-right corner; repeated presses of the same key extend the row to the left,
+                # numbered left to right so they read in press order (2 3, not 3 2)
+                presses = hl[KEY_ID.get(k, k)]
+                for j, n in enumerate(presses):
+                    badge(x + kw - 4 - (len(presses) - 1 - j) * 22, y - 3, n)
     out.append(f'<rect class="pad" x="{px}" y="{py}" width="{pw}" height="{ph}"/>')
     tri = {"up": f"M{cx} {py + 5}l-8 11h16z", "down": f"M{cx} {py + ph - 5}l-8 -11h16z",
            "left": f"M{px + 6} {cy}l11 -8v16z", "right": f"M{px + pw - 6} {cy}l-11 -8v16z"}
