@@ -318,10 +318,10 @@ def install():
 {kp_fig(["2nd", "+", "7", "1", "2"], "2nd, +, 7, 1, 2")}"""),
         connect_step,
         step("Send arTIfiCE.8xp (only this one)", f"""<p>Send <code>1_send_first_arTIfiCE.8xp</code> from folder 2b. <strong>Do not send the second file yet.</strong> On the calculator it shows up as <strong>PPPP</strong>. arTIfiCE's official steps never ask you to run it.</p>
-{sch_fig(sch_drag(["arTIfiCE.8xp"]), "Just this one file, for now")}"""),
+{sch_fig(sch_drag(["1_send_first_arTIfiCE.8xp"], box=172), "Just this one file, for now")}"""),
         step("Open Inequalz and stay on the equation screen", f"""<p>Press {k("apps")}, choose <strong>Inequalz</strong>, press any key past the TI splash and <strong>stay on the Y= screen</strong>.</p>{y_screen}"""),
         step("Send INEQUVAR.8xv", f"""<p>With Inequalz still open on that screen, send <code>2_send_second_INEQUVAR.8xv</code> from folder 2b. The calculator installs <strong>AsmHook2</strong> into your Apps list and restarts by itself.</p>
-{sch_fig(sch_drag(["INEQUVAR.8xv"]), "The second file, while Inequalz is open")}"""),
+{sch_fig(sch_drag(["2_send_second_INEQUVAR.8xv"], box=172), "The second file, while Inequalz is open")}"""),
         step("Turn it on once", f"""<p>Press {k("apps")}, open <strong>AsmHook2</strong> once. After that, assembly programs can be launched from the normal Program menu.</p>
 {note("info", "If Inequalz says CONFLICTING APPS", "<p>Choose option 2. Inequalz still works; just open AsmHook2 again after leaving it.</p>")}"""),
         step("Send ORRERY and the libraries", f"""<p>Send <code>clibs.8xg</code> and <code>ORRERY.8xp</code> (folder 1), choosing <strong>Archive</strong> if asked.</p>{sch_fig(sch_drag(["clibs.8xg", "ORRERY.8xp"]), "Same as Path A")}"""),

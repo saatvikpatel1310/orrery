@@ -128,16 +128,19 @@ def sch_connect():
             '<text class="acc" x="170" y="128" text-anchor="middle">USB CABLE</text>' + _calc(214, 24, 56, 100, hi=True) + '</svg>')
 
 
-def sch_drag(files, dest="YOUR CALCULATOR", note=None):
-    rows = "".join(f'<g><rect class="box" x="16" y="{44 + i * 26}" width="132" height="22"/><text class="t" x="24" y="{59 + i * 26}">{esc(f)}</text></g>' for i, f in enumerate(files))
+def sch_drag(files, dest="YOUR CALCULATOR", note=None, box=132):
+    # box: width of the file boxes. Long names (the pack's 1_send_first_... files) need more; the arrow,
+    # the calculator box and the drawing itself move right by the same amount.
+    dx = box - 132
+    rows = "".join(f'<g><rect class="box" x="16" y="{44 + i * 26}" width="{box}" height="22"/><text class="t" x="24" y="{59 + i * 26}">{esc(f)}</text></g>' for i, f in enumerate(files))
     h = max(132, 52 + 26 * len(files) + 12)
     mid = 44 + 26 * len(files) / 2 - 4
-    return (f'<svg class="sch" viewBox="0 0 320 {h}" role="img" aria-label="Diagram: drag {esc(", ".join(files))} onto {esc(dest)} in TI Connect CE">'
+    return (f'<svg class="sch" viewBox="0 0 {320 + dx} {h}" role="img" aria-label="Diagram: drag {esc(", ".join(files))} onto {esc(dest)} in TI Connect CE">'
             f'<text x="16" y="30">FILES ON YOUR COMPUTER</text>{rows}'
-            f'<path class="arrow" d="M154 {mid:.0f}h40"/><path d="M194 {mid - 7:.0f}l10 7l-10 7z" fill="#facc15"/>'
-            f'<text class="acc" x="176" y="{mid - 12:.0f}" text-anchor="middle">DRAG</text>'
-            f'<rect class="box hi" x="208" y="44" width="96" height="{max(60, 26 * len(files) - 4)}"/><text class="t" x="256" y="{44 + max(60, 26 * len(files) - 4) / 2:.0f}" text-anchor="middle">{esc(dest)}</text>'
-            f'<text x="256" y="{44 + max(60, 26 * len(files) - 4) / 2 + 14:.0f}" text-anchor="middle">IN TI CONNECT CE</text></svg>')
+            f'<path class="arrow" d="M{154 + dx} {mid:.0f}h40"/><path d="M{194 + dx} {mid - 7:.0f}l10 7l-10 7z" fill="#facc15"/>'
+            f'<text class="acc" x="{176 + dx}" y="{mid - 12:.0f}" text-anchor="middle">DRAG</text>'
+            f'<rect class="box hi" x="{208 + dx}" y="44" width="96" height="{max(60, 26 * len(files) - 4)}"/><text class="t" x="{256 + dx}" y="{44 + max(60, 26 * len(files) - 4) / 2:.0f}" text-anchor="middle">{esc(dest)}</text>'
+            f'<text x="{256 + dx}" y="{44 + max(60, 26 * len(files) - 4) / 2 + 14:.0f}" text-anchor="middle">IN TI CONNECT CE</text></svg>')
 
 
 def sch_folder(entries):
