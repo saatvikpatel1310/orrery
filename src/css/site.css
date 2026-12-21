@@ -91,13 +91,14 @@ main > section + section:not(.cta-band):not(.path) { padding-top: 0; }
 .site-foot .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); max-width: none; margin: var(--s6) 0 0; padding-top: var(--s5); border-top: 2px solid var(--line); }
 
 /* buttons + chips + keys */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); font: 400 var(--px-xs)/1 var(--font-pixel); text-transform: uppercase; text-decoration: none;
-  padding: var(--s4) var(--s5); background: var(--core); color: #0a0c12; border: 2px solid #0a0c12; box-shadow: 4px 4px 0 var(--halo); cursor: pointer; transition: transform var(--ease), box-shadow var(--ease); min-height: 48px; }
+/* line-height 1.25 with 2px less padding: single-line buttons keep their height, and a label that wraps on a phone gets room between its lines */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); font: 400 var(--px-xs)/1.25 var(--font-pixel); text-transform: uppercase; text-decoration: none;
+  padding: calc(var(--s4) - 2px) var(--s5); background: var(--core); color: #0a0c12; border: 2px solid #0a0c12; box-shadow: 4px 4px 0 var(--halo); cursor: pointer; transition: transform var(--ease), box-shadow var(--ease); min-height: 48px; }
 .btn:hover { color: #0a0c12; transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--halo); }
 .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--halo); }
 .btn--ghost { background: transparent; color: var(--text); border-color: var(--line-2); box-shadow: 4px 4px 0 var(--line); }
 .btn--ghost:hover { color: var(--text); border-color: var(--text); }
-.btn--sm { padding: var(--s3) var(--s4); min-height: 40px; box-shadow: 3px 3px 0 var(--halo); }
+.btn--sm { padding: calc(var(--s3) - 2px) var(--s4); min-height: 40px; box-shadow: 3px 3px 0 var(--halo); }
 .btn--sm.btn--ghost { box-shadow: 3px 3px 0 var(--line); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .row { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
