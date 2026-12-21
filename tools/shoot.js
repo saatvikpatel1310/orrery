@@ -1,5 +1,5 @@
 // Screenshots + health check of every page at five widths.
-// usage: NODE_PATH=/home/claude/pw/node_modules node tools/shoot.js [outdir] [baseurl]
+// usage: NODE_PATH=path/to/node_modules node tools/shoot.js [outdir] [baseurl]   (CHROME=path to Chrome)
 const puppeteer = require("puppeteer-core");
 const fs = require("fs"), path = require("path");
 const OUT = process.argv[2] || "/tmp/shots", BASE = process.argv[3] || "http://127.0.0.1:8765";
