@@ -70,6 +70,8 @@ main > section + section:not(.cta-band):not(.path) { padding-top: 0; }
 .site-head .wrap { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand cta" "nav nav"; align-items: center; gap: var(--s2) var(--s4); padding-block: var(--s3); }
 .brand { grid-area: brand; display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font-size: var(--px-sm); color: var(--text); justify-self: start; }
 .brand img { width: 32px; height: 32px; image-rendering: pixelated; }
+/* the smallest phones have no room for icon + wordmark + button on one row: keep the wordmark, drop the icon */
+@media (max-width: 359px) { .brand img { display: none; } }
 .head-cta { grid-area: cta; }
 .nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 0 var(--s5); align-items: center; font-family: var(--font-pixel); font-size: var(--px-xs); text-transform: uppercase; }
 .nav a { color: var(--dim); text-decoration: none; padding: var(--s3) 0 var(--s2); border-bottom: 2px solid transparent; }
