@@ -148,7 +148,9 @@ main > section + section:not(.cta-band):not(.path) { padding-top: 0; }
 .sch .ln { stroke: var(--line-2); stroke-width: 2; fill: none; } .sch .arrow { stroke: var(--yellow); stroke-width: 3; fill: none; stroke-dasharray: 6 4; }
 .pair { display: grid; gap: var(--s5); align-items: start; grid-template-columns: minmax(0, 1fr); }
 .pair > * { min-width: 0; }
-@media (min-width: 720px) { .pair { grid-template-columns: auto auto; justify-content: start; gap: var(--s6); } }
+/* side by side only once a keypad (340px) and a full-size LCD (496px) both fit beside the step track; narrower, they stack
+   instead of squeezing the LCD and cutting its lines off */
+@media (min-width: 1000px) { .pair { grid-template-columns: auto auto; justify-content: start; gap: var(--s6); } }
 
 /* home: hero */
 .hero { padding-block: var(--s8) var(--s7); overflow: hidden; }
