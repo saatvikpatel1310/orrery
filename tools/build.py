@@ -15,6 +15,7 @@ CFG = json.loads((ROOT / "src/site.config.json").read_text())
 SITE = CFG["site_url"].rstrip("/")
 MAN = json.loads((ROOT / "src/files.json").read_text())
 YEAR = datetime.date.today().year
+COPYRIGHT = "2026" if YEAR <= 2026 else f"2026&ndash;{YEAR}"   # the year ORRERY started, through this year
 TI_CONNECT = "https://education.ti.com/en/products/computer-software/ti-connect-ce-sw"
 TILP = "https://web.tilp.info"
 INEQUALZ = "https://education.ti.com/en/software/details/en/8C7FB96338F9469BB9D970AFC034EC39/inequality-graphing-app"
@@ -76,9 +77,9 @@ def page(path, page_id, title, desc, body, extra_head="", scripts=("/js/site.js"
 <li><a href="https://github.com/CE-Programming/libraries">CE C libraries</a> (BSD-2)</li>
 <li><a href="https://github.com/RoccoLoxPrograms/AsmHook2">AsmHook2</a> by RoccoLoxPrograms</li>
 <li>Type: Atkinson Hyperlegible (OFL)</li></ul>
-<p class="small"><a href="/downloads#credits">Full credits and licences</a></p></div>
+<p class="small"><a href="/downloads#credits">Full credits and licences</a> &middot; <a href="/LICENSE.txt">Licence</a> &middot; <a href="/NOTICE.txt">Third-party notices</a></p></div>
 </div>
-<p class="small foot-base"><span>&copy; {YEAR} ORRERY &middot; {VERSION}</span><span>Use at your own risk, and never in exams.</span></p>
+<p class="small foot-base"><span>&copy; {COPYRIGHT} Saatvik Patel. All rights reserved. &middot; ORRERY {VERSION}</span><span>Use at your own risk, and never in exams.</span></p>
 </div></footer>
 {"".join(f'<script src="{s}" defer></script>' for s in scripts)}
 </body>
@@ -450,7 +451,7 @@ def downloads():
 <tr><td>AsmHook2 (not bundled)</td><td>RoccoLoxPrograms, from jacobly0's asmhook</td><td>see its repository</td><td><a href="https://github.com/RoccoLoxPrograms/AsmHook2">github.com/RoccoLoxPrograms/AsmHook2</a></td></tr>
 <tr><td>Atkinson Hyperlegible (website text)</td><td>Braille Institute of America</td><td><a href="/files/licenses/Atkinson-Hyperlegible-OFL.txt">SIL OFL 1.1</a></td><td><a href="https://brailleinstitute.org/freefont">brailleinstitute.org</a></td></tr>
 </tbody></table></div>
-<p style="margin-top:16px">These files are shared under their own licences, unmodified, with their licence texts in the pack. ORRERY is not affiliated with Texas Instruments. See also <a href="/files/licenses/SOURCES.txt">where each file came from</a>.</p>"""
+<p style="margin-top:16px">These files are shared under their own licences, unmodified, with their licence texts in the pack and in full in the <a href="/NOTICE.txt">third-party notices</a>. ORRERY itself is not open source; see its <a href="/LICENSE.txt">licence</a>. ORRERY is not affiliated with Texas Instruments. See also <a href="/files/licenses/SOURCES.txt">where each file came from</a>.</p>"""
     body = (sec("top", f'<span class="eyebrow">Downloads</span><h1>Every file you need</h1><p class="lede">Grab the one ZIP, or pick files one by one. Where each file comes from, and its licence, is listed right on its card.</p><p id="copied" class="sr-only" aria-live="polite"></p>{big}')
             + sec("which", f'<h2>Which files do I send?</h2>{when}', cls="tight")
             + '<hr class="rule">'
@@ -521,6 +522,8 @@ def static_files():
     (PUB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    for name in ("LICENSE", "NOTICE"):   # the site is distributed, so its licence and third-party notices go with it
+        (PUB / (name + ".txt")).write_bytes((ROOT / name).read_bytes())
 
 
 if __name__ == "__main__":

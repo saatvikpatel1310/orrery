@@ -1,0 +1,56 @@
+ORRERY (the website)
+Copyright (c) 2026 Saatvik Patel. All rights reserved.
+
+This website and its source code, documentation, design, artwork, game
+screenshots, official ORRERY program builds and other associated files (the
+"Software") are the proprietary work of Saatvik Patel. The source code is
+published for viewing and portfolio purposes only. It is not open source, and
+no license to it is granted except as stated below.
+
+1. Permitted use. You may:
+     a. visit and use the live website at https://orrery-game.vercel.app;
+     b. download an official build of ORRERY published by the author on that
+        website (ORRERY.8xp, on its own or in the ORRERY install pack) and
+        install and use it on your own calculator for your own personal,
+        non-commercial purposes; and
+     c. use the press kit published on the website (its logos, screenshots
+        and copy), unaltered, to write about, review or link to ORRERY.
+
+2. Restrictions. Except as expressly permitted in section 1, or with the prior
+   written permission of the copyright holder, you may not, in whole or in
+   part:
+     a. copy, reproduce or redistribute the Software;
+     b. modify, adapt, translate or create derivative works of the Software;
+     c. publish, sublicense, sell, lease or otherwise make the Software
+        available to others, including on another website, in a calculator
+        program archive or through any other distribution channel;
+     d. use the Software or any part of it in another product, website or
+        service; or
+     e. remove or alter this notice or any other proprietary notice.
+
+3. GitHub. Where this repository is hosted on GitHub, GitHub users receive only
+   the limited rights granted by the GitHub Terms of Service to view and fork
+   the repository on GitHub. Those rights do not grant permission to use,
+   modify or distribute the Software outside of GitHub.
+
+4. Third-party components. Components written by others and included in the
+   Software remain under their own licenses, which are listed in NOTICE. These
+   include the arTIfiCE, Cesium and CE library files offered for download and
+   the Atkinson Hyperlegible font. This notice does not restrict any right
+   those licenses grant.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+   EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+   IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE. This includes any loss of data on, or damage to, a calculator.
+
+To request permission for any use not covered above, open an issue at
+https://github.com/saatvikpatel1310/orrery or contact the author through
+GitHub.
+
+TI-84 Plus CE and TI Connect are trademarks of Texas Instruments
+Incorporated. ORRERY is an independent project and is not affiliated with or
+endorsed by Texas Instruments.

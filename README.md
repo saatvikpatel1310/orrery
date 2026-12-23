@@ -252,6 +252,7 @@ orrery/
 │   ├── downloads.html       #   every file, checksum and licence
 │   ├── brand.html           #   press kit
 │   ├── 404.html
+│   ├── LICENSE.txt, NOTICE.txt  # copies of LICENSE and NOTICE, served with the site
 │   ├── css/ js/ fonts/      #   built CSS and JS, self-hosted fonts
 │   ├── img/shots/           #   21 real ORRERY frames (320x240, lossless)
 │   ├── files/               #   downloads, SHA256SUMS.txt, licence texts

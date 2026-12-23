@@ -85,10 +85,15 @@ const section = t => console.log("\n== " + t);
   ok(sums.length === all.length, "SHA256SUMS.txt entries");
   for (const line of sums) { const [h, n] = line.split(/\s+/); ok(crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "public/files", n))).digest("hex") === h, "SHA256SUMS " + n); }
   const zl = cp.execSync(`${process.env.PYTHON || "python3"} -c "import zipfile,sys;z=zipfile.ZipFile('${path.join(ROOT, "public/files/ORRERY-install-pack.zip").split(path.sep).join("/")}');assert z.testzip() is None;print('\\n'.join(z.namelist()))"`).toString().trim().split(/\r?\n/);
-  for (const need of ["ORRERY-pack/README.txt", "ORRERY-pack/1_ORRERY/ORRERY.8xp", "ORRERY-pack/1_ORRERY/clibs.8xg", "ORRERY-pack/2a_arTIfiCE_OS5.5-5.8.4/arTIfiCE_v2.1.8xp",
+  for (const need of ["ORRERY-pack/README.txt", "ORRERY-pack/LICENSE.txt", "ORRERY-pack/NOTICE.txt", "ORRERY-pack/1_ORRERY/ORRERY.8xp", "ORRERY-pack/1_ORRERY/clibs.8xg", "ORRERY-pack/2a_arTIfiCE_OS5.5-5.8.4/arTIfiCE_v2.1.8xp",
     "ORRERY-pack/2b_arTIfiCE_OS5.8.5/1_send_first_arTIfiCE.8xp", "ORRERY-pack/2b_arTIfiCE_OS5.8.5/2_send_second_INEQUVAR.8xv", "ORRERY-pack/3_Cesium/cesium_english.zx0.8xp",
     "ORRERY-pack/licenses/arTIfiCE-GPL-3.0.txt", "ORRERY-pack/licenses/Cesium-BSD-3-Clause.txt", "ORRERY-pack/licenses/CE-libraries-BSD-2-Clause.txt"]) ok(zl.includes(need), "pack missing " + need);
   console.log(`  ${all.length} files match the manifest; pack has ${zl.length} entries and passes the zip integrity test`);
+  // the site is distributed, so its licence and third-party notices are served with it, identical to the repository's
+  for (const n of ["LICENSE", "NOTICE"]) {
+    const r = await fetch(BASE + "/" + n + ".txt"), served = (await r.text()).replace(/\r\n/g, "\n");
+    ok(r.status === 200 && served === fs.readFileSync(path.join(ROOT, n), "utf8").replace(/\r\n/g, "\n"), `/${n}.txt is served and matches ${n}`);
+  }
   const dpg = await b.newPage(); await dpg.goto(BASE + "/downloads", { waitUntil: "networkidle0" });
   const pageText = await dpg.evaluate(() => document.body.innerText);
   for (const e of all) ok(pageText.includes(e.sha256), `downloads page shows the sha256 of ${e.file}`);

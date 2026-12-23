@@ -118,6 +118,8 @@ Folders
   3_Cesium/                  Cesium installer. A launcher for ORRERY.
   licenses/                  Licences and where each file came from.
 
+LICENSE.txt is ORRERY's own licence. NOTICE.txt lists every third-party file and its licence.
+
 If your OS is 5.4 or older you do not need the jailbreak: send folder 1 only.
 
 These files are the unmodified upstream releases (retrieved {today}). Newer versions may exist:
@@ -127,6 +129,8 @@ Not affiliated with Texas Instruments. Use at your own risk, and not in exams.
 pack = F / "ORRERY-install-pack.zip"
 with zipfile.ZipFile(pack, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("ORRERY-pack/README.txt", readme)
+    z.write(ROOT / "LICENSE", "ORRERY-pack/LICENSE.txt")
+    z.write(ROOT / "NOTICE", "ORRERY-pack/NOTICE.txt")
     z.write(F / "ORRERY.8xp", "ORRERY-pack/1_ORRERY/ORRERY.8xp")
     z.write(F / "clibs.8xg", "ORRERY-pack/1_ORRERY/clibs.8xg")
     z.write(F / "clibs_separately_in_zip.zip", "ORRERY-pack/1_ORRERY/clibs_separately_in_zip.zip")
