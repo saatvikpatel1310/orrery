@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ORRERY film stage</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="/public/js/hero.js"></script>
+<script src="/promo/engine.js"></script>
+<script>
+  var FILM_NAME = new URLSearchParams(location.search).get("film") || "teaser";
+  document.write('<script src="/promo/' + FILM_NAME + '.js"><\/script>');
+</script>
+<script>
+  (function () {
+    var cv = document.getElementById("c"), ctx = cv.getContext("2d", { alpha: false });
+    var shots = ["2048", "about", "bricks", "clock", "contrast", "daily", "echo", "four", "hide", "howto", "hub-sark", "hub", "menu", "pause",
+                 "result-echo", "result-snake", "snake", "splash", "stats", "xo-end", "xo"];
+    window.ready = ENG.load(shots, "/public/img/shots/").then(function () { if (FILM.init) FILM.init(); return { fps: FILM.fps, duration: FILM.duration, cues: FILM.cues }; });
+    window.frameAt = function (i, type, q) {
+      var t = i / FILM.fps;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.filter = "none"; ctx.imageSmoothingEnabled = false;
+      FILM.render(ctx, t);
+      return cv.toDataURL(type || "image/jpeg", q || 0.95);
+    };
+    /* open stage.html?film=teaser&t=12.5 in a browser to look at one moment */
+    var qs = new URLSearchParams(location.search);
+    if (qs.get("t")) window.ready.then(function () { window.frameAt(Math.round(parseFloat(qs.get("t")) * FILM.fps)); });
+  })();
+</script>
+</body></html>

@@ -277,6 +277,7 @@ orrery/
 │   ├── shoot.js             # screenshots of every page at five widths
 │   └── test_splash.js       # pixel-exact splash test against real frames
 ├── docs/readme/             # images used in this README (not deployed)
+├── promo/                  # the two launch films, rendered from code (see promo/README.md)
 ├── CONTRIBUTING.md          # reporting problems and working on the site
 ├── DESIGN.md                # design record
 ├── LICENSE                  # all rights reserved; what you may do
