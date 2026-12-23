@@ -277,6 +277,7 @@ orrery/
 │   ├── shoot.js             # screenshots of every page at five widths
 │   └── test_splash.js       # pixel-exact splash test against real frames
 ├── docs/readme/             # images used in this README (not deployed)
+├── CONTRIBUTING.md          # reporting problems and working on the site
 ├── DESIGN.md                # design record
 ├── LICENSE                  # all rights reserved; what you may do
 ├── NOTICE                   # third-party components and their licence texts
@@ -364,7 +365,7 @@ To refresh a third-party file, replace it in your staging folder, then run `tool
 
 Copyright © 2026 Saatvik Patel. All rights reserved. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
-The source code is public for viewing and portfolio purposes only; it is not open source. You are welcome to use the [live site](https://orrery-game.vercel.app), install the official ORRERY build on your own calculator for personal, non-commercial use, and use the press kit to write about ORRERY. Anything else, including copying or reusing the code, needs written permission: [open an issue](https://github.com/saatvikpatel1310/orrery/issues) to ask.
+The source code is public for viewing and portfolio purposes only; it is not open source. You are welcome to use the [live site](https://orrery-game.vercel.app), install the official ORRERY build on your own calculator for personal, non-commercial use, and use the press kit to write about ORRERY. Anything else, including copying or reusing the code, needs written permission: [open an issue](https://github.com/saatvikpatel1310/orrery/issues) to ask. Bug reports and ideas are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 The downloads include third-party files, which are unmodified upstream releases and stay under their own licences. Their full licence texts are in [`NOTICE`](NOTICE), in `public/files/licenses/` and inside the install pack:
 
