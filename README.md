@@ -30,7 +30,7 @@
 - [Testing](#testing)
 - [Deploying](#deploying)
 - [Configuration](#configuration)
-- [Credits and licences](#credits-and-licences)
+- [Licence and credits](#licence-and-credits)
 
 ---
 
@@ -277,7 +277,8 @@ orrery/
 │   └── test_splash.js       # pixel-exact splash test against real frames
 ├── docs/readme/             # images used in this README (not deployed)
 ├── DESIGN.md                # design record
-├── NOTICE                   # third-party material
+├── LICENSE                  # all rights reserved; what you may do
+├── NOTICE                   # third-party components and their licence texts
 └── vercel.json              # output dir, clean URLs, headers, caching
 ```
 
@@ -358,9 +359,13 @@ Any static host works too: serve `public/` with `.html` extensions resolved and 
 
 To refresh a third-party file, replace it in your staging folder, then run `tools/make_files.py` and `tools/build.py`. Never hand-edit a bundled binary; the checksums will catch it.
 
-## Credits and licences
+## Licence and credits
 
-The downloads are unmodified upstream releases, each redistributed under its own licence, with the licence texts in `public/files/licenses/` and inside the install pack:
+Copyright © 2026 Saatvik Patel. All rights reserved. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+The source code is public for viewing and portfolio purposes only; it is not open source. You are welcome to use the [live site](https://orrery-game.vercel.app), install the official ORRERY build on your own calculator for personal, non-commercial use, and use the press kit to write about ORRERY. Anything else, including copying or reusing the code, needs written permission: [open an issue](https://github.com/saatvikpatel1310/orrery/issues) to ask.
+
+The downloads include third-party files, which are unmodified upstream releases and stay under their own licences. Their full licence texts are in [`NOTICE`](NOTICE), in `public/files/licenses/` and inside the install pack:
 
 | Project | Author | Licence |
 |---|---|---|
@@ -369,12 +374,10 @@ The downloads are unmodified upstream releases, each redistributed under its own
 | [CE C/C++ libraries](https://github.com/CE-Programming/libraries) v15.0 | Matt Waltz and contributors | BSD-2-Clause |
 | [Atkinson Hyperlegible](https://brailleinstitute.org/freefont) | Braille Institute of America | SIL OFL 1.1 |
 
-[AsmHook2](https://github.com/RoccoLoxPrograms/AsmHook2), TI Connect CE, TILP and Inequalz are linked, not bundled. See [`NOTICE`](NOTICE) for details.
-
-No licence has been chosen yet for the site's own code and design, so all rights are reserved for now.
+[AsmHook2](https://github.com/RoccoLoxPrograms/AsmHook2), TI Connect CE, TILP and Inequalz are linked, not bundled.
 
 > [!NOTE]
-> ORRERY is an independent student project and is not affiliated with or endorsed by Texas Instruments. "TI-84 Plus CE" is a trademark of Texas Instruments. Use it at your own risk, and never in exams.
+> ORRERY is an independent student project and is not affiliated with or endorsed by Texas Instruments. TI-84 Plus CE and TI Connect are trademarks of Texas Instruments Incorporated. Use it at your own risk, and never in exams.
 
 <div align="center">
 <br>
